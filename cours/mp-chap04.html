@@ -400,30 +400,91 @@ window.Quarto = {
 <p><strong>Exemple 1.4 — (Application : développement asymptotique de la série harmonique)</strong></p>
 <p>Posons <span class="math inline">H_n = \sum_{k=1}^n \frac{1}{k}</span> et <span class="math inline">u_n = H_n - \ln(n)</span> pour <span class="math inline">n \geq 1</span>. On a : <span class="math display">u_{n+1} - u_n = \frac{1}{n+1} - \ln(n+1) + \ln(n) = \frac{1}{n+1} - \int_n^{n+1} \frac{dt}{t} \leq 0</span> De plus, par comparaison série-intégrale, <span class="math inline">H_n \geq \int_1^{n+1} \frac{dt}{t} = \ln(n+1) &gt; \ln(n)</span>, donc <span class="math inline">u_n &gt; 0</span>. La suite <span class="math inline">(u_n)</span> est décroissante et minorée, donc elle converge vers une limite <span class="math inline">\gamma \in \mathbb{R}</span> appelée <strong>constante d’Euler-Mascheroni</strong> (<span class="math inline">\gamma \approx 0{,}577</span>). On en déduit : <span class="math display">\sum_{k=1}^n \frac{1}{k} = \ln(n) + \gamma + o(1)</span></p>
 </div>
-<div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.4 — (Sommation des relations de comparaison)</strong></p>
-<p>Soient <span class="math inline">(u_n)</span> et <span class="math inline">(v_n)</span> deux suites réelles telles que <span class="math inline">v_n \geq 0</span> à partir d’un certain rang. - <strong>Domination :</strong> Si <span class="math inline">u_n = O(v_n)</span> et si <span class="math inline">\sum v_n</span> converge, alors <span class="math inline">\sum u_n</span> converge absolument. - <strong>Négligeabilité :</strong> Si <span class="math inline">u_n = o(v_n)</span> et si <span class="math inline">\sum v_n</span> converge, alors <span class="math inline">\sum u_n</span> converge absolument. - <strong>Équivalence :</strong> Si <span class="math inline">u_n \sim v_n</span> (avec <span class="math inline">v_n \geq 0</span> à partir d’un certain rang), alors les séries <span class="math inline">\sum u_n</span> et <span class="math inline">\sum v_n</span> sont de même nature.</p>
+<div class="custom-numbered-block custom-theorem">
+<p><strong>Théorème 1.1 — (Sommation des relations de comparaison)</strong></p>
+<p>Soient <span class="math inline">(u_n)</span> et <span class="math inline">(v_n)</span> deux suites réelles telles que <span class="math inline">v_n \geq 0</span> à partir d’un certain rang.</p>
+<ul>
+<li><strong>Domination :</strong>
+<ul>
+<li>Si <span class="math inline">u_n = O(v_n)</span> et si <span class="math inline">\sum v_n</span> converge, alors <span class="math inline">\sum u_n</span> converge.</li>
+<li><em>Cas de divergence (contraposée) :</em> Si <span class="math inline">u_n = O(v_n)</span> et si <span class="math inline">\sum u_n</span> diverge, alors <span class="math inline">\sum v_n</span> diverge.</li>
+</ul></li>
+<li><strong>Négligeabilité :</strong>
+<ul>
+<li>Si <span class="math inline">u_n = o(v_n)</span> et si <span class="math inline">\sum v_n</span> converge, alors <span class="math inline">\sum u_n</span> converge.</li>
+<li><em>Cas de divergence (contraposée) :</em> Si <span class="math inline">u_n = o(v_n)</span> et si <span class="math inline">\sum u_n</span> diverge, alors <span class="math inline">\sum v_n</span> diverge.</li>
+</ul></li>
+<li><strong>Équivalence :</strong> Si <span class="math inline">u_n \sim v_n</span> (avec <span class="math inline">v_n \geq 0</span> à partir d’un certain rang), alors les séries <span class="math inline">\sum u_n</span> et <span class="math inline">\sum v_n</span> sont de même nature :
+<ul>
+<li>elles convergent toutes deux si <span class="math inline">\sum v_n</span> converge ;</li>
+<li>elles divergent toutes deux si <span class="math inline">\sum v_n</span> diverge.</li>
+</ul></li>
+</ul>
 </div>
 <div class="warning" title="(Piège classique sur l'équivalence)">
-<p>L’hypothèse de <strong>signe constant</strong> à partir d’un certain rang est indispensable pour l’équivalence. Par exemple, posons <span class="math inline">u_n = \frac{(-1)^n}{\sqrt{n}}</span> et <span class="math inline">v_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}</span>. On a bien <span class="math inline">u_n \sim v_n</span>, mais <span class="math inline">\sum u_n</span> converge (critère spécial des séries alternées) tandis que <span class="math inline">\sum v_n</span> diverge.</p>
+<p>L’hypothèse de <strong>signe constant</strong> à partir d’un certain rang est indispensable pour l’équivalence. Par exemple, pour <span class="math inline">n \geq 1</span>, posons : <span class="math display">u_n = \frac{(-1)^n}{\sqrt{n}} \quad \text{et} \quad v_n = \frac{(-1)^n}{\sqrt{n}} + \frac{1}{n}</span> On a bien <span class="math inline">u_n \sim v_n</span> (car <span class="math inline">\frac{v_n}{u_n} = 1 + \frac{(-1)^n}{\sqrt{n}} \xrightarrow[n \to +\infty]{} 1</span>).</p>
+<ul>
+<li>La série <span class="math inline">\sum u_n</span> <strong>converge</strong> d’après le critère spécial des séries alternées.</li>
+<li>En revanche, pour tout <span class="math inline">n \geq 1</span>, <span class="math inline">v_n - u_n = \frac{1}{n}</span>, et la série <span class="math inline">\sum \frac{1}{n}</span> <strong>diverge</strong> (série harmonique). Si <span class="math inline">\sum v_n</span> convergeait, alors par linéarité la série <span class="math inline">\sum (v_n - u_n)</span> convergerait aussi, ce qui est absurde : la série <span class="math inline">\sum v_n</span> <strong>diverge</strong> donc.</li>
+</ul>
 </div>
-<div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.5 — (Règle de d’Alembert et critère spécial des séries alternées)</strong></p>
+<div class="custom-numbered-block custom-theorem">
+<p><strong>Théorème 1.2 — (Règles de d’Alembert, de Cauchy et critère spécial des séries alternées)</strong></p>
 <ol type="1">
 <li><strong>Règle de d’Alembert :</strong> Soit <span class="math inline">\sum u_n</span> une série à termes strictement positifs telle que <span class="math inline">\lim_{n \to +\infty} \frac{u_{n+1}}{u_n} = \ell \in [0, +\infty]</span>.
 <ul>
 <li>Si <span class="math inline">\ell &lt; 1</span>, la série <span class="math inline">\sum u_n</span> converge.</li>
 <li>Si <span class="math inline">\ell &gt; 1</span>, la série <span class="math inline">\sum u_n</span> diverge grossièrement.</li>
+<li>Si <span class="math inline">\ell = 1</span>, on ne peut pas conclure.</li>
+</ul></li>
+<li><strong>Règle de Cauchy :</strong> Soit <span class="math inline">\sum u_n</span> une série à termes strictement positifs telle que <span class="math inline">\lim_{n \to +\infty} (u_n)^{1/n} = \ell \in [0, +\infty]</span>.
+<ul>
+<li>Si <span class="math inline">\ell &lt; 1</span>, la série <span class="math inline">\sum u_n</span> converge.</li>
+<li>Si <span class="math inline">\ell &gt; 1</span>, la série <span class="math inline">\sum u_n</span> diverge grossièrement.</li>
+<li>Si <span class="math inline">\ell = 1</span>, on ne peut pas conclure.</li>
 </ul></li>
 <li><strong>Critère spécial des séries alternées (Leibniz) :</strong> Soit <span class="math inline">(a_n)_{n \geq n_0}</span> une suite réelle positive, décroissante et tendant vers <span class="math inline">0</span>. Alors la série alternée <span class="math inline">\sum (-1)^n a_n</span> converge, et son reste <span class="math inline">R_n = \sum_{k=n+1}^{+\infty} (-1)^k a_k</span> vérifie : <span class="math display">|R_n| \leq a_{n+1} \quad \text{et} \quad R_n \text{ est du signe de } (-1)^{n+1}</span></li>
 </ol>
 </div>
+<div class="custom-numbered-block custom-example">
+<p><strong>Exemple 1.5 — (Applications des règles de d’Alembert, de Cauchy et du critère spécial)</strong></p>
+<ol type="1">
+<li><p><strong>Règle de d’Alembert :</strong> Soit <span class="math inline">u_n = \frac{n!}{n^n}</span> pour <span class="math inline">n \geq 1</span>. On a <span class="math inline">u_n &gt; 0</span> et : <span class="math display">\frac{u_{n+1}}{u_n} = \frac{(n+1)!}{(n+1)^{n+1}} \cdot \frac{n^n}{n!} = \left(\frac{n}{n+1}\right)^n = \exp\left(-n \ln\left(1 + \frac{1}{n}\right)\right) \xrightarrow[n \to +\infty]{} e^{-1} &lt; 1</span> La série <span class="math inline">\sum_{n \geq 1} \frac{n!}{n^n}</span> converge donc.</p></li>
+<li><p><strong>Règle de Cauchy :</strong> Soit <span class="math inline">u_n = \left(\frac{2n + 1}{3n + 4}\right)^n</span> pour <span class="math inline">n \geq 0</span>. On a <span class="math inline">u_n &gt; 0</span> et : <span class="math display">(u_n)^{1/n} = \frac{2n + 1}{3n + 4} \xrightarrow[n \to +\infty]{} \frac{2}{3} &lt; 1</span> La série <span class="math inline">\sum_{n \geq 0} \left(\frac{2n + 1}{3n + 4}\right)^n</span> converge donc.</p></li>
+<li><p><strong>Critère spécial des séries alternées (Leibniz) :</strong> Soit la série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^n}{\sqrt{n}}</span>. La suite <span class="math inline">a_n = \frac{1}{\sqrt{n}}</span> est positive, décroissante et converge vers <span class="math inline">0</span>. D’après le critère spécial des séries alternées, la série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^n}{\sqrt{n}}</span> converge (bien qu’elle ne converge pas absolument). De plus, si l’on approche sa somme <span class="math inline">S</span> par la somme partielle <span class="math inline">S_{99} = \sum_{k=1}^{99} \frac{(-1)^k}{\sqrt{k}}</span>, l’erreur commise est majorée par : <span class="math display">|S - S_{99}| = |R_{99}| \leq a_{100} = \frac{1}{\sqrt{100}} = 0{,}1 \quad \text{avec } R_{99} &gt; 0</span></p></li>
+</ol>
+</div>
+<div class="custom-numbered-block custom-definition">
+<p><strong>Définition 1.2 — (Série numérique absolument convergente et semi-convergente)</strong></p>
+<p>Soit <span class="math inline">\sum u_n</span> une série numérique à termes dans <span class="math inline">\mathbb{K}</span> (<span class="math inline">\mathbb{R}</span> ou <span class="math inline">\mathbb{C}</span>).</p>
+<ul>
+<li>La série <span class="math inline">\sum u_n</span> est dite <strong>absolument convergente</strong> si la série à termes positifs <span class="math inline">\sum |u_n|</span> converge. Dans <span class="math inline">\mathbb{R}</span> ou <span class="math inline">\mathbb{C}</span> (espaces complets de dimension finie), toute série absolument convergente est convergente.</li>
+<li>La série <span class="math inline">\sum u_n</span> est dite <strong>semi-convergente</strong> si elle est <strong>convergente</strong> mais <strong>non absolument convergente</strong> (c’est-à-dire que <span class="math inline">\sum u_n</span> converge tandis que <span class="math inline">\sum |u_n|</span> diverge).</li>
+</ul>
+</div>
+<div class="custom-numbered-block custom-example">
+<p><strong>Exemple 1.6 — (Exemples de séries absolument convergentes et semi-convergentes)</strong></p>
+<ol type="1">
+<li><strong>Série absolument convergente :</strong> Soit <span class="math inline">u_n = \frac{(-1)^n e^{in}}{n^2}</span> pour <span class="math inline">n \geq 1</span>. On a <span class="math inline">|u_n| = \frac{1}{n^2}</span>. Comme la série de Riemann <span class="math inline">\sum_{n \geq 1} \frac{1}{n^2}</span> converge (exposant <span class="math inline">\alpha = 2 &gt; 1</span>), la série <span class="math inline">\sum_{n \geq 1} u_n</span> est <strong>absolument convergente</strong>, donc convergente.</li>
+<li><strong>Série semi-convergente (série harmonique alternée) :</strong> Considérons <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span>.
+<ul>
+<li>La suite <span class="math inline">\left(\frac{1}{n}\right)_{n \geq 1}</span> est positive, décroissante et tend vers <span class="math inline">0</span> : d’après le critère spécial des séries alternées, la série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> <strong>converge</strong> (sa somme vaut <span class="math inline">\ln 2</span>).</li>
+<li>En revanche, <span class="math inline">\left|\frac{(-1)^{n-1}}{n}\right| = \frac{1}{n}</span>, et la série harmonique <span class="math inline">\sum_{n \geq 1} \frac{1}{n}</span> <strong>diverge</strong>.</li>
+</ul>
+La série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> est donc <strong>semi-convergente</strong>.</li>
+<li><strong>Série semi-convergente trigonométrique :</strong> Pour <span class="math inline">\theta \in ]0, 2\pi[</span>, la série <span class="math inline">\sum_{n \geq 1} \frac{\sin(n\theta)}{n}</span> <strong>converge</strong> (par transformation d’Abel), mais ne converge pas absolument en général (par exemple, pour <span class="math inline">\theta = \frac{\pi}{2}</span>, <span class="math inline">\frac{|\sin(n\pi/2)|}{n}</span> vaut <span class="math inline">\frac{1}{n}</span> pour <span class="math inline">n</span> impair et <span class="math inline">0</span> pour <span class="math inline">n</span> pair, et <span class="math inline">\sum_{k \geq 0} \frac{1}{2k+1}</span> diverge).</li>
+</ol>
+</div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.6 — (Formule de sommation par parties / Transformation d’Abel)</strong></p>
+<p><strong>Proposition 1.4 — (Convergence absolue implique convergence pour une série numérique)</strong></p>
+<p>Soit <span class="math inline">\sum_{n \geq n_0} u_n</span> une série numérique à termes dans <span class="math inline">\mathbb{K}</span> (<span class="math inline">\mathbb{R}</span> ou <span class="math inline">\mathbb{C}</span>). Si <span class="math inline">\sum_{n \geq n_0} |u_n|</span> converge, alors la série <span class="math inline">\sum_{n \geq n_0} u_n</span> converge, et l’on a l’inégalité triangulaire : <span class="math display">\left|\sum_{n=n_0}^{+\infty} u_n\right| \leq \sum_{n=n_0}^{+\infty} |u_n|</span></p>
+</div>
+<div class="custom-numbered-block custom-proposition">
+<p><strong>Proposition 1.5 — (Formule de sommation par parties / Transformation d’Abel)</strong></p>
 <p>Soient <span class="math inline">(a_n)</span> et <span class="math inline">(b_n)</span> deux suites d’éléments de <span class="math inline">\mathbb{K}</span>. Pour tout <span class="math inline">n \geq 0</span>, en notant <span class="math inline">A_n = \sum_{k=0}^n a_k</span> : <span class="math display">\sum_{k=0}^n a_k b_k = A_n b_n - \sum_{k=0}^{n-1} A_k (b_{k+1} - b_k)</span></p>
 </div>
 <div class="custom-numbered-block custom-example">
-<p><strong>Exemple 1.5 — (Application détaillée : séries trigonométriques <span class="math inline">\boldsymbol{\sum \frac{e^{in\theta}}{n^\alpha}}</span>)</strong></p>
+<p><strong>Exemple 1.7 — (Application détaillée : séries trigonométriques <span class="math inline">\boldsymbol{\sum \frac{e^{in\theta}}{n^\alpha}}</span>)</strong></p>
 <p>Soient <span class="math inline">\theta \in \mathbb{R} \setminus 2\pi\mathbb{Z}</span> et <span class="math inline">\alpha &gt; 0</span>. Étudions la convergence de <span class="math inline">\sum_{n \geq 1} \frac{e^{in\theta}}{n^\alpha}</span>. Posons <span class="math inline">a_n = e^{in\theta}</span> et <span class="math inline">b_n = \frac{1}{n^\alpha}</span>. Pour tout <span class="math inline">n \geq 1</span> : <span class="math display">|A_n| = \left|\sum_{k=1}^n e^{ik\theta}\right| = \left|e^{i\theta} \frac{1 - e^{in\theta}}{1 - e^{i\theta}}\right| \leq \frac{2}{|1 - e^{i\theta}|} = \frac{1}{|\sin(\theta/2)|} = M</span> La suite <span class="math inline">(A_n)</span> est donc bornée. Par sommation par parties : <span class="math display">\sum_{k=1}^n \frac{e^{ik\theta}}{k^\alpha} = \frac{A_n}{n^\alpha} + \sum_{k=1}^{n-1} A_k \left(\frac{1}{k^\alpha} - \frac{1}{(k+1)^\alpha}\right)</span> - D’une part, <span class="math inline">\left|\frac{A_n}{n^\alpha}\right| \leq \frac{M}{n^\alpha} \xrightarrow[n \to +\infty]{} 0</span>. - D’autre part, comme <span class="math inline">(b_k)</span> est décroissante, <span class="math inline">\left|A_k (b_k - b_{k+1})\right| \leq M (b_k - b_{k+1})</span>, qui est le terme général d’une série télescopique convergente (car <span class="math inline">b_k \to 0</span>).</p>
 <p>Ainsi, <span class="math inline">\sum A_k(b_k - b_{k+1})</span> converge absolument, et par conséquent <span class="math inline">\sum_{n \geq 1} \frac{e^{in\theta}}{n^\alpha}</span> converge (et en prenant les parties réelle et imaginaire, <span class="math inline">\sum \frac{\cos(n\theta)}{n^\alpha}</span> et <span class="math inline">\sum \frac{\sin(n\theta)}{n^\alpha}</span> convergent pour tout <span class="math inline">\alpha &gt; 0</span> et <span class="math inline">\theta \notin 2\pi\mathbb{Z}</span>).</p>
 </div>
@@ -435,29 +496,29 @@ window.Quarto = {
 <p>L’espace <span class="math inline">E</span> étant de dimension finie, <strong>toutes les normes sur <span class="math inline">E</span> sont équivalentes</strong>. Par conséquent, les notions de convergence et de convergence absolue d’une série dans <span class="math inline">E</span> ne dépendent pas du choix de la norme <span class="math inline">\|\cdot\|</span>.</p>
 </div>
 <div class="custom-numbered-block custom-definition">
-<p><strong>Définition 1.2 — (Série vectorielle)</strong></p>
+<p><strong>Définition 1.3 — (Série vectorielle)</strong></p>
 <p>Soit <span class="math inline">(u_n)_{n \geq n_0}</span> une suite d’éléments de <span class="math inline">E</span>. La série <span class="math inline">\sum u_n</span> converge dans <span class="math inline">E</span> si la suite des sommes partielles <span class="math inline">S_n = \sum_{k=n_0}^n u_k</span> converge vers un vecteur <span class="math inline">S \in E</span> pour la norme <span class="math inline">\|\cdot\|</span>.</p>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.7 — (Propriétés élémentaires et caractérisation coordonnée par coordonnée)</strong></p>
+<p><strong>Proposition 1.6 — (Propriétés élémentaires et caractérisation coordonnée par coordonnée)</strong></p>
 <ol type="1">
 <li><strong>Propriétés de base :</strong> La condition nécessaire <span class="math inline">\lim_{n \to +\infty} u_n = 0_E</span>, la linéarité de la somme et la caractérisation des séries télescopiques s’étendent sans changement aux séries à valeurs dans <span class="math inline">E</span>.</li>
 <li><strong>Convergence coordonnée par coordonnée :</strong> Soit <span class="math inline">\mathcal{B} = (e_1, \ldots, e_p)</span> une base de <span class="math inline">E</span>. Pour tout <span class="math inline">n \geq n_0</span>, écrivons <span class="math inline">u_n = \sum_{i=1}^p u_n^{(i)} e_i</span>. La série <span class="math inline">\sum u_n</span> converge dans <span class="math inline">E</span> si et seulement si, pour tout <span class="math inline">i \in \{1, \ldots, p\}</span>, la série numérique <span class="math inline">\sum u_n^{(i)}</span> converge dans <span class="math inline">\mathbb{K}</span>. Dans ce cas : <span class="math display">\sum_{n=n_0}^{+\infty} u_n = \sum_{i=1}^p \left(\sum_{n=n_0}^{+\infty} u_n^{(i)}\right) e_i</span></li>
 </ol>
 </div>
 <div class="custom-numbered-block custom-example">
-<p><strong>Exemple 1.6 — (Convergence dans <span class="math inline">\boldsymbol{\mathbb{R}^2}</span> et dans <span class="math inline">\boldsymbol{\mathcal{M}_2(\mathbb{R})}</span>)</strong></p>
+<p><strong>Exemple 1.8 — (Convergence dans <span class="math inline">\boldsymbol{\mathbb{R}^2}</span> et dans <span class="math inline">\boldsymbol{\mathcal{M}_2(\mathbb{R})}</span>)</strong></p>
 <ol type="1">
 <li>Dans <span class="math inline">\mathbb{R}^2</span>, pour <span class="math inline">u_n = \left(\frac{1}{2^n}, \frac{(-1)^{n-1}}{n}\right)</span> (<span class="math inline">n \geq 1</span>), <span class="math inline">\sum_{n \geq 1} \frac{1}{2^n} = 1</span> et <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n} = \ln(2)</span>. Donc <span class="math inline">\sum_{n \geq 1} u_n</span> converge dans <span class="math inline">\mathbb{R}^2</span> vers <span class="math inline">(1, \ln 2)</span>.</li>
 <li>Dans <span class="math inline">\mathcal{M}_2(\mathbb{R})</span>, pour <span class="math inline">A_n = \begin{pmatrix} \frac{1}{n^2} &amp; \frac{(-1)^n}{n!} \\ 0 &amp; \frac{1}{3^n} \end{pmatrix}</span> (<span class="math inline">n \geq 1</span>), la série converge terme à terme vers : <span class="math display">\sum_{n=1}^{+\infty} A_n = \begin{pmatrix} \frac{\pi^2}{6} &amp; e^{-1} - 1 \\ 0 &amp; \frac{1}{2} \end{pmatrix}</span></li>
 </ol>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.8 — (Image par une application linéaire)</strong></p>
+<p><strong>Proposition 1.7 — (Image par une application linéaire)</strong></p>
 <p>Soit <span class="math inline">f : E \to F</span> une application linéaire entre espaces vectoriels normés de dimension finie. Si <span class="math inline">\sum u_n</span> converge dans <span class="math inline">E</span>, alors <span class="math inline">\sum f(u_n)</span> converge dans <span class="math inline">F</span> et : <span class="math display">f\left(\sum_{n=n_0}^{+\infty} u_n\right) = \sum_{n=n_0}^{+\infty} f(u_n)</span></p>
 </div>
 <div class="custom-numbered-block custom-example">
-<p><strong>Exemple 1.7 — (Applications matricielles de la linéarité)</strong></p>
+<p><strong>Exemple 1.9 — (Applications matricielles de la linéarité)</strong></p>
 <ol type="1">
 <li><strong>Trace :</strong> <span class="math inline">\mathrm{Tr} : \mathcal{M}_n(\mathbb{K}) \to \mathbb{K}</span> étant linéaire, si <span class="math inline">\sum A_k</span> converge dans <span class="math inline">\mathcal{M}_n(\mathbb{K})</span>, alors <span class="math inline">\mathrm{Tr}\left(\sum_{k=0}^{+\infty} A_k\right) = \sum_{k=0}^{+\infty} \mathrm{Tr}(A_k)</span>.</li>
 <li><strong>Produit matriciel :</strong> Pour toute matrice fixée <span class="math inline">M \in \mathcal{M}_n(\mathbb{K})</span>, les applications <span class="math inline">X \mapsto MX</span> et <span class="math inline">X \mapsto XM</span> sont linéaires. Si <span class="math inline">\sum A_k</span> converge, alors : <span class="math display">M \left(\sum_{k=0}^{+\infty} A_k\right) = \sum_{k=0}^{+\infty} (M A_k) \quad \text{et} \quad \left(\sum_{k=0}^{+\infty} A_k\right) M = \sum_{k=0}^{+\infty} (A_k M)</span></li>
@@ -467,11 +528,11 @@ window.Quarto = {
 <section id="séries-absolument-convergentes" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="séries-absolument-convergentes"><span class="header-section-number">1.3</span> Séries absolument convergentes</h2>
 <div class="custom-numbered-block custom-definition">
-<p><strong>Définition 1.3 — (Convergence absolue)</strong></p>
+<p><strong>Définition 1.4 — (Convergence absolue)</strong></p>
 <p>La série <span class="math inline">\sum u_n</span> à valeurs dans <span class="math inline">E</span> est dite <strong>absolument convergente</strong> si la série numérique à termes positifs <span class="math inline">\sum \|u_n\|</span> est convergente.</p>
 </div>
 <div class="custom-numbered-block custom-theorem">
-<p><strong>Théorème 1.1 — (Convergence absolue implique convergence)</strong></p>
+<p><strong>Théorème 1.3 — (Convergence absolue implique convergence)</strong></p>
 <p>Dans un espace normé <span class="math inline">E</span> de dimension finie, <strong>toute série absolument convergente est convergente</strong>. De plus, on a l’inégalité triangulaire généralisée : <span class="math display">\left\|\sum_{n=n_0}^{+\infty} u_n\right\| \leq \sum_{n=n_0}^{+\infty} \|u_n\|</span></p>
 </div>
 <div class="proof">
@@ -479,7 +540,7 @@ window.Quarto = {
 <p>Enfin, pour tout <span class="math inline">N \geq n_0</span>, l’inégalité triangulaire donne : <span class="math display">\left\|\sum_{n=n_0}^N u_n\right\| \leq \sum_{n=n_0}^N \|u_n\| \leq \sum_{n=n_0}^{+\infty} \|u_n\|</span> On conclut par passage à la limite lorsque <span class="math inline">N \to +\infty</span> par continuité de la norme.</p>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.9 — (Critères de convergence absolue)</strong></p>
+<p><strong>Proposition 1.8 — (Critères de convergence absolue)</strong></p>
 <ol type="1">
 <li><strong>Comparaison :</strong> Si <span class="math inline">\|u_n\| \leq v_n</span> à partir d’un certain rang et si <span class="math inline">\sum v_n</span> converge (avec <span class="math inline">v_n \geq 0</span>), alors <span class="math inline">\sum u_n</span> est absolument convergente.</li>
 <li><strong>Règle de d’Alembert vectorielle :</strong> Si <span class="math inline">u_n \neq 0_E</span> à partir d’un certain rang et que <span class="math inline">\lim_{n \to +\infty} \frac{\|u_{n+1}\|}{\|u_n\|} = \ell \in [0, +\infty]</span> :
@@ -490,10 +551,22 @@ window.Quarto = {
 </ol>
 </div>
 <div class="custom-numbered-block custom-example">
-<p><strong>Exemple 1.8 — (Exemples de convergence absolue)</strong></p>
+<p><strong>Exemple 1.10 — (Étude détaillée d’exemples de convergence absolue)</strong></p>
 <ol type="1">
-<li><strong>Suite géométrique d’endomorphismes :</strong> Soit <span class="math inline">u \in \mathcal{L}(E)</span> tel que <span class="math inline">\|u\| &lt; 1</span> pour une norme subordonnée. Comme <span class="math inline">\|u^n\| \leq \|u\|^n</span> et <span class="math inline">\sum \|u\|^n</span> converge, la série <span class="math inline">\sum u^n</span> est absolument convergente dans <span class="math inline">\mathcal{L}(E)</span>.</li>
-<li><strong>Série dans <span class="math inline">\mathbb{C}[X]</span> :</strong> Soit <span class="math inline">P_n(X) = \frac{X^n + n}{3^n} \in \mathbb{R}_2[X]</span> (avec <span class="math inline">X^n</span> remplacé par son reste modulo <span class="math inline">X^3</span>, ou en travaillant sur un sous-espace de dimension finie). Plus simplement, dans <span class="math inline">\mathbb{R}_d[X]</span>, la série <span class="math inline">\sum_{n \geq 0} \frac{1}{n!} (1 + X)^n</span> est absolument convergente et a pour somme le polynôme <span class="math inline">e^{1+X}</span> tronqué si projeté, ou dans <span class="math inline">\mathbb{R}_2[X]</span> la série <span class="math inline">\sum_{n \geq 0} \frac{1}{2^n}(1 + nX + n^2 X^2)</span> converge absolument car <span class="math inline">\sum \frac{n^2}{2^n} &lt; +\infty</span> (d’Alembert : <span class="math inline">\ell = 1/2 &lt; 1</span>).</li>
+<li><strong>Suite géométrique d’endomorphismes dans <span class="math inline">\mathcal{L}(E)</span> :</strong> Soit <span class="math inline">E</span> un <span class="math inline">\mathbb{K}</span>-espace vectoriel de dimension finie <span class="math inline">p \in \mathbb{N}^*</span>, et soit <span class="math inline">u \in \mathcal{L}(E)</span>. Munissons <span class="math inline">\mathcal{L}(E)</span> d’une norme d’algèbre (par exemple une norme subordonnée à une norme de <span class="math inline">E</span>), notée <span class="math inline">\|\cdot\|</span>, vérifiant <span class="math inline">\|f \circ g\| \leq \|f\| \cdot \|g\|</span> et <span class="math inline">\|\mathrm{id}_E\| \leq 1</span>. Supposons <span class="math inline">\|u\| &lt; 1</span>.
+<ul>
+<li>Par récurrence sur <span class="math inline">n \in \mathbb{N}</span>, on a <span class="math inline">\|u^n\| \leq \|u\|^n</span>.</li>
+<li>Comme <span class="math inline">0 \leq \|u\| &lt; 1</span>, la série géométrique numérique <span class="math inline">\sum_{n \geq 0} \|u\|^n</span> converge (de somme <span class="math inline">\frac{1}{1 - \|u\|}</span>).</li>
+<li>Par critère de comparaison des séries à termes positifs, la série <span class="math inline">\sum_{n \geq 0} \|u^n\|</span> converge.</li>
+<li>Ainsi, la série <span class="math inline">\sum_{n \geq 0} u^n</span> est <strong>absolument convergente</strong> dans l’espace normé de dimension finie <span class="math inline">\mathcal{L}(E)</span> (de dimension <span class="math inline">p^2</span>), donc <strong>convergente</strong>. De plus : <span class="math display">\left\|\sum_{n=0}^{+\infty} u^n\right\| \leq \sum_{n=0}^{+\infty} \|u^n\| \leq \frac{1}{1 - \|u\|}</span></li>
+</ul></li>
+<li><strong>Série de polynômes dans l’espace de dimension finie <span class="math inline">\mathbb{C}_2[X]</span> :</strong> <em>(Remarque : le cadre de ce chapitre est la dimension finie ; on se place donc dans <span class="math inline">\mathbb{C}_2[X]</span> de dimension <span class="math inline">3</span>, muni par exemple de la norme <span class="math inline">\|P\|_\infty = \max_{0 \leq k \leq 2} |a_k|</span> si <span class="math inline">P(X) = a_0 + a_1 X + a_2 X^2</span>).</em> Considérons la suite de polynômes définie pour <span class="math inline">n \in \mathbb{N}</span> par : <span class="math display">P_n(X) = \frac{1 + nX + n^2 X^2}{2^n} \in \mathbb{C}_2[X]</span>
+<ul>
+<li>Pour tout <span class="math inline">n \in \mathbb{N}</span>, on a : <span class="math display">\|P_n\|_\infty = \max\left(\frac{1}{2^n}, \frac{n}{2^n}, \frac{n^2}{2^n}\right) = \frac{n^2}{2^n} \quad (\text{pour } n \geq 1)</span></li>
+<li>Étudions la série numérique à termes strictement positifs <span class="math inline">\sum_{n \geq 1} \frac{n^2}{2^n}</span> par la règle de d’Alembert : <span class="math display">\frac{v_{n+1}}{v_n} = \frac{(n+1)^2 / 2^{n+1}}{n^2 / 2^n} = \frac{1}{2}\left(1 + \frac{1}{n}\right)^2 \xrightarrow[n \to +\infty]{} \frac{1}{2} &lt; 1</span> La série <span class="math inline">\sum_{n \geq 1} \frac{n^2}{2^n}</span> converge donc.</li>
+<li>Par suite, la série <span class="math inline">\sum_{n \geq 0} \|P_n\|_\infty</span> converge : la série <span class="math inline">\sum_{n \geq 0} P_n</span> est <strong>absolument convergente</strong> dans <span class="math inline">\mathbb{C}_2[X]</span>, donc <strong>convergente</strong>.</li>
+<li>Comme la convergence dans <span class="math inline">\mathbb{C}_2[X]</span> équivaut à la convergence de chaque coefficient (base canonique <span class="math inline">(1, X, X^2)</span>), sa somme est le polynôme de degré au plus <span class="math inline">2</span> : <span class="math display">\sum_{n=0}^{+\infty} P_n(X) = \left(\sum_{n=0}^{+\infty} \frac{1}{2^n}\right) + \left(\sum_{n=0}^{+\infty} \frac{n}{2^n}\right) X + \left(\sum_{n=0}^{+\infty} \frac{n^2}{2^n}\right) X^2</span> En utilisant que pour <span class="math inline">|z| &lt; 1</span>, <span class="math inline">\sum_{n=0}^{+\infty} z^n = \frac{1}{1-z}</span>, <span class="math inline">\sum_{n=1}^{+\infty} n z^n = \frac{z}{(1-z)^2}</span> et <span class="math inline">\sum_{n=1}^{+\infty} n^2 z^n = \frac{z(1+z)}{(1-z)^3}</span> (avec <span class="math inline">z = \frac{1}{2}</span>), on obtient : <span class="math display">\sum_{n=0}^{+\infty} P_n(X) = 2 + 2X + 6X^2</span></li>
+</ul></li>
 </ol>
 </div>
 </section>
@@ -501,25 +574,30 @@ window.Quarto = {
 <h2 data-number="1.4" class="anchored" data-anchor-id="application-à-la-série-géométrique-de-neumann-et-à-lexponentielle"><span class="header-section-number">1.4</span> Application à la série géométrique de Neumann et à l’exponentielle</h2>
 <p>Dans ce paragraphe, <span class="math inline">E</span> désigne une <span class="math inline">\mathbb{K}</span>-algèbre normée de dimension finie d’élément neutre <span class="math inline">e</span> (typiquement <span class="math inline">E = \mathcal{M}_n(\mathbb{K})</span> avec <span class="math inline">e = I_n</span>, ou <span class="math inline">E = \mathcal{L}(V)</span> avec <span class="math inline">e = \mathrm{id}_V</span>), munie d’une norme d’algèbre vérifiant : <span class="math display">\forall (x, y) \in E^2, \quad \|x \cdot y\| \leq \|x\| \cdot \|y\|</span></p>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.10 — (Série géométrique de Neumann)</strong></p>
-<p>Soit <span class="math inline">a \in E</span>. Si <span class="math inline">\|a\| &lt; 1</span>, alors : 1. La série <span class="math inline">\sum_{k=0}^{+\infty} a^k</span> est absolument convergente. 2. L’élément <span class="math inline">e - a</span> est inversible dans <span class="math inline">E</span> et son inverse est donné par : <span class="math display">(e - a)^{-1} = \sum_{k=0}^{+\infty} a^k</span> 3. On a la majoration d’erreur : <span class="math inline">\left\|(e - a)^{-1} - \sum_{k=0}^N a^k\right\| \leq \frac{\|a\|^{N+1}}{1 - \|a\|}</span>.</p>
+<p><strong>Proposition 1.9 — (Série géométrique de Neumann)</strong></p>
+<p>Soit <span class="math inline">a \in E</span>. Si <span class="math inline">\|a\| &lt; 1</span>, alors :</p>
+<ol type="1">
+<li>La série <span class="math inline">\sum_{k=0}^{+\infty} a^k</span> est absolument convergente.</li>
+<li>L’élément <span class="math inline">e - a</span> est inversible dans <span class="math inline">E</span> et son inverse est donné par : <span class="math display">(e - a)^{-1} = \sum_{k=0}^{+\infty} a^k</span></li>
+<li>On a la majoration d’erreur : <span class="math inline">\left\|(e - a)^{-1} - \sum_{k=0}^N a^k\right\| \leq \frac{\|a\|^{N+1}}{1 - \|a\|}</span>.</li>
+</ol>
 </div>
 <div class="proof">
 <p><span class="proof-title"><em>Preuve</em>. </span>Pour tout <span class="math inline">k \geq 0</span>, par récurrence, <span class="math inline">\|a^k\| \leq \|a\|^k</span>. Comme <span class="math inline">\|a\| &lt; 1</span>, la série géométrique <span class="math inline">\sum \|a\|^k</span> converge, donc <span class="math inline">\sum a^k</span> converge absolument dans <span class="math inline">E</span>. Notons <span class="math inline">S_N = \sum_{k=0}^N a^k</span>. On a : <span class="math display">(e - a) S_N = S_N (e - a) = e - a^{N+1}</span> Or <span class="math inline">\|a^{N+1}\| \leq \|a\|^{N+1} \xrightarrow[N \to +\infty]{} 0</span>, donc <span class="math inline">a^{N+1} \to 0_E</span>. Par continuité de la multiplication dans l’algèbre de dimension finie <span class="math inline">E</span>, on obtient en passant à la limite : <span class="math display">(e - a) \left(\sum_{k=0}^{+\infty} a^k\right) = \left(\sum_{k=0}^{+\infty} a^k\right) (e - a) = e</span> Ainsi <span class="math inline">e - a</span> est inversible d’inverse <span class="math inline">\sum_{k=0}^{+\infty} a^k</span>.</p>
 </div>
 <div class="custom-numbered-block custom-example">
-<p><strong>Exemple 1.9 — (Applications de la série de Neumann)</strong></p>
+<p><strong>Exemple 1.11 — (Applications de la série de Neumann)</strong></p>
 <ol type="1">
 <li><strong>Inversion explicite d’une matrice :</strong> Soit <span class="math inline">M = \begin{pmatrix} 1 &amp; -1/2 &amp; 1/4 \\ 0 &amp; 1 &amp; -1/2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} = I_3 - A</span> avec <span class="math inline">A = \begin{pmatrix} 0 &amp; 1/2 &amp; -1/4 \\ 0 &amp; 0 &amp; 1/2 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}</span>. On a <span class="math inline">\|A\|_\infty = 3/4 &lt; 1</span> (et de plus <span class="math inline">A^3 = 0</span>). Donc : <span class="math display">M^{-1} = I_3 + A + A^2 = \begin{pmatrix} 1 &amp; 1/2 &amp; 0 \\ 0 &amp; 1 &amp; 1/2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}</span></li>
 <li><strong>Ouverture de <span class="math inline">\mathrm{GL}_n(\mathbb{K})</span> :</strong> Soit <span class="math inline">M_0 \in \mathrm{GL}_n(\mathbb{K})</span>. Pour toute matrice <span class="math inline">H \in \mathcal{M}_n(\mathbb{K})</span> telle que <span class="math inline">\|H\| &lt; \frac{1}{\|M_0^{-1}\|}</span>, on écrit <span class="math inline">M_0 + H = M_0(I_n + M_0^{-1}H)</span>. Comme <span class="math inline">\|-M_0^{-1}H\| \leq \|M_0^{-1}\| \|H\| &lt; 1</span>, la matrice <span class="math inline">I_n + M_0^{-1}H</span> est inversible, donc <span class="math inline">M_0 + H \in \mathrm{GL}_n(\mathbb{K})</span>. Ceci prouve que <span class="math inline">\mathrm{GL}_n(\mathbb{K})</span> est un <strong>ouvert</strong> de <span class="math inline">\mathcal{M}_n(\mathbb{K})</span>.</li>
 </ol>
 </div>
 <div class="custom-numbered-block custom-definition">
-<p><strong>Définition 1.4 — (Exponentielle dans une algèbre normée)</strong></p>
+<p><strong>Définition 1.5 — (Exponentielle dans une algèbre normée)</strong></p>
 <p>Pour tout <span class="math inline">u \in E</span>, la série <span class="math inline">\sum_{n=0}^{+\infty} \frac{u^n}{n!}</span> (avec <span class="math inline">u^0 = e</span>) est absolument convergente car <span class="math inline">\left\|\frac{u^n}{n!}\right\| \leq \frac{\|u\|^n}{n!}</span>. Sa somme est appelée <strong>exponentielle de <span class="math inline">u</span></strong> et notée <span class="math inline">\exp(u)</span> ou <span class="math inline">e^u</span> : <span class="math display">\exp(u) = \sum_{n=0}^{+\infty} \frac{u^n}{n!}</span></p>
 </div>
 <div class="custom-numbered-block custom-example">
-<p><strong>Exemple 1.10 — (Calculs d’exponentielles de matrices)</strong></p>
+<p><strong>Exemple 1.12 — (Calculs d’exponentielles de matrices)</strong></p>
 <ol type="1">
 <li><strong>Matrice diagonale :</strong> Si <span class="math inline">D = \mathrm{diag}(\lambda_1, \ldots, \lambda_n)</span>, alors <span class="math inline">D^k = \mathrm{diag}(\lambda_1^k, \ldots, \lambda_n^k)</span>, d’où : <span class="math display">\exp(D) = \mathrm{diag}(e^{\lambda_1}, \ldots, e^{\lambda_n})</span></li>
 <li><strong>Matrice diagonalisable :</strong> Si <span class="math inline">A = P D P^{-1}</span>, par continuité et linéarité des multiplications à gauche et à droite : <span class="math display">\exp(A) = \sum_{k=0}^{+\infty} \frac{P D^k P^{-1}}{k!} = P \left(\sum_{k=0}^{+\infty} \frac{D^k}{k!}\right) P^{-1} = P \exp(D) P^{-1}</span></li>
