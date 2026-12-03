@@ -84,6 +84,20 @@ $$\sum_{n=1}^{+\infty} \frac{1}{n(n+1)(n+2)} = \frac{1}{2} \cdot \frac{1}{1 \tim
 
 ### Règles d'étude des séries à termes positifs et semi-convergentes
 
+
+::: {.proposition title="(Convergence d'une série à termes positifs et majoration des sommes partielles)"}
+Soit $(u_n)_{n \geq n_0}$ une suite de nombres réels **positifs** ($u_n \geq 0$ pour tout $n \geq n_0$), et notons $S_n = \sum_{k=n_0}^n u_k$ la suite de ses sommes partielles.
+
+- Comme $u_n \geq 0$, la suite $(S_n)_{n \geq n_0}$ est **croissante** : pour tout $n \geq n_0$, $S_{n+1} - S_n = u_{n+1} \geq 0$.
+- **Cas majoré :** La série $\sum u_n$ **converge** si et seulement si la suite $(S_n)$ est **majorée** (c'est-à-dire s'il existe $M \in \mathbb{R}$ tel que $\forall n \geq n_0, \; S_n \leq M$). Dans ce cas, $\sum_{k=n_0}^{+\infty} u_k = \sup_{n \geq n_0} S_n \leq M$.
+- **Cas non majoré :** La série $\sum u_n$ **diverge** (vers $+\infty$) si et seulement si la suite $(S_n)$ n'est **pas majorée**. On écrit alors $\sum_{k=n_0}^{+\infty} u_k = +\infty$ et $\lim_{n \to +\infty} S_n = +\infty$.
+:::
+
+::: {.warning title="(Attention : hypothèse de positivité indispensable)"}
+Ce critère est faux si la suite $(u_n)$ n'est pas à termes positifs à partir d'un certain rang. Par exemple, pour $u_n = (-1)^n$ ($n \geq 0$), la suite des sommes partielles vaut $S_{2p} = 1$ et $S_{2p+1} = 0$ : elle est **majorée** par $1$, mais la série $\sum (-1)^n$ **diverge**.
+:::
+
+
 ::: {.proposition title="(Comparaison série-intégrale)"}
 Soit $f : [n_0, +\infty[ \to \mathbb{R}^+$ une fonction continue par morceaux et décroissante. Alors la série $\sum_{n \geq n_0} f(n)$ et l'intégrale généralisée $\int_{n_0}^{+\infty} f(t)\, dt$ sont de même nature.
 
@@ -108,7 +122,7 @@ $$\sum_{k=1}^n \frac{1}{k} = \ln(n) + \gamma + o(1)$$
 :::
 
 ::: {.theorem title="(Sommation des relations de comparaison)"}
-Soient $(u_n)$ et $(v_n)$ deux suites réelles telles que $v_n \geq 0$ à partir d'un certain rang.
+Soient $(u_n)$ et $(v_n)$ deux suites réelles à termes positifs à partir d'un certain rang.
 
 - **Domination :**
   - Si $u_n = O(v_n)$ et si $\sum v_n$ converge, alors $\sum u_n$ converge.
