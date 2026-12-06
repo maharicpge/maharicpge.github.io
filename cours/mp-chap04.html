@@ -322,7 +322,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">30 novembre 2026</p>
+      <p class="date">3 décembre 2026</p>
     </div>
   </div>
   
@@ -385,7 +385,19 @@ window.Quarto = {
 <section id="règles-détude-des-séries-à-termes-positifs-et-semi-convergentes" class="level3" data-number="1.1.2">
 <h3 data-number="1.1.2" class="anchored" data-anchor-id="règles-détude-des-séries-à-termes-positifs-et-semi-convergentes"><span class="header-section-number">1.1.2</span> Règles d’étude des séries à termes positifs et semi-convergentes</h3>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.3 — (Comparaison série-intégrale)</strong></p>
+<p><strong>Proposition 1.3 — (Convergence d’une série à termes positifs et majoration des sommes partielles)</strong></p>
+<p>Soit <span class="math inline">(u_n)_{n \geq n_0}</span> une suite de nombres réels <strong>positifs</strong> (<span class="math inline">u_n \geq 0</span> pour tout <span class="math inline">n \geq n_0</span>), et notons <span class="math inline">S_n = \sum_{k=n_0}^n u_k</span> la suite de ses sommes partielles.</p>
+<ul>
+<li>Comme <span class="math inline">u_n \geq 0</span>, la suite <span class="math inline">(S_n)_{n \geq n_0}</span> est <strong>croissante</strong> : pour tout <span class="math inline">n \geq n_0</span>, <span class="math inline">S_{n+1} - S_n = u_{n+1} \geq 0</span>.</li>
+<li><strong>Cas majoré :</strong> La série <span class="math inline">\sum u_n</span> <strong>converge</strong> si et seulement si la suite <span class="math inline">(S_n)</span> est <strong>majorée</strong> (c’est-à-dire s’il existe <span class="math inline">M \in \mathbb{R}</span> tel que <span class="math inline">\forall n \geq n_0, \; S_n \leq M</span>). Dans ce cas, <span class="math inline">\sum_{k=n_0}^{+\infty} u_k = \sup_{n \geq n_0} S_n \leq M</span>.</li>
+<li><strong>Cas non majoré :</strong> La série <span class="math inline">\sum u_n</span> <strong>diverge</strong> (vers <span class="math inline">+\infty</span>) si et seulement si la suite <span class="math inline">(S_n)</span> n’est <strong>pas majorée</strong>. On écrit alors <span class="math inline">\sum_{k=n_0}^{+\infty} u_k = +\infty</span> et <span class="math inline">\lim_{n \to +\infty} S_n = +\infty</span>.</li>
+</ul>
+</div>
+<div class="warning" title="(Attention : hypothèse de positivité indispensable)">
+<p>Ce critère est faux si la suite <span class="math inline">(u_n)</span> n’est pas à termes positifs à partir d’un certain rang. Par exemple, pour <span class="math inline">u_n = (-1)^n</span> (<span class="math inline">n \geq 0</span>), la suite des sommes partielles vaut <span class="math inline">S_{2p} = 1</span> et <span class="math inline">S_{2p+1} = 0</span> : elle est <strong>majorée</strong> par <span class="math inline">1</span>, mais la série <span class="math inline">\sum (-1)^n</span> <strong>diverge</strong>.</p>
+</div>
+<div class="custom-numbered-block custom-proposition">
+<p><strong>Proposition 1.4 — (Comparaison série-intégrale)</strong></p>
 <p>Soit <span class="math inline">f : [n_0, +\infty[ \to \mathbb{R}^+</span> une fonction continue par morceaux et décroissante. Alors la série <span class="math inline">\sum_{n \geq n_0} f(n)</span> et l’intégrale généralisée <span class="math inline">\int_{n_0}^{+\infty} f(t)\, dt</span> sont de même nature.</p>
 <p>De plus, pour tout <span class="math inline">k \geq n_0 + 1</span> : <span class="math display">\int_{k}^{k+1} f(t)\, dt \leq f(k) \leq \int_{k-1}^{k} f(t)\, dt</span> En particulier, si la série converge, on dispose de l’encadrement du reste d’ordre <span class="math inline">n \geq n_0</span> : <span class="math display">\int_{n+1}^{+\infty} f(t)\, dt \leq R_n \leq \int_{n}^{+\infty} f(t)\, dt</span></p>
 </div>
@@ -402,7 +414,7 @@ window.Quarto = {
 </div>
 <div class="custom-numbered-block custom-theorem">
 <p><strong>Théorème 1.1 — (Sommation des relations de comparaison)</strong></p>
-<p>Soient <span class="math inline">(u_n)</span> et <span class="math inline">(v_n)</span> deux suites réelles telles que <span class="math inline">v_n \geq 0</span> à partir d’un certain rang.</p>
+<p>Soient <span class="math inline">(u_n)</span> et <span class="math inline">(v_n)</span> deux suites réelles à termes positifs à partir d’un certain rang.</p>
 <ul>
 <li><strong>Domination :</strong>
 <ul>
@@ -476,11 +488,11 @@ La série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> 
 </ol>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.4 — (Convergence absolue implique convergence pour une série numérique)</strong></p>
+<p><strong>Proposition 1.5 — (Convergence absolue implique convergence pour une série numérique)</strong></p>
 <p>Soit <span class="math inline">\sum_{n \geq n_0} u_n</span> une série numérique à termes dans <span class="math inline">\mathbb{K}</span> (<span class="math inline">\mathbb{R}</span> ou <span class="math inline">\mathbb{C}</span>). Si <span class="math inline">\sum_{n \geq n_0} |u_n|</span> converge, alors la série <span class="math inline">\sum_{n \geq n_0} u_n</span> converge, et l’on a l’inégalité triangulaire : <span class="math display">\left|\sum_{n=n_0}^{+\infty} u_n\right| \leq \sum_{n=n_0}^{+\infty} |u_n|</span></p>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.5 — (Formule de sommation par parties / Transformation d’Abel)</strong></p>
+<p><strong>Proposition 1.6 — (Formule de sommation par parties / Transformation d’Abel)</strong></p>
 <p>Soient <span class="math inline">(a_n)</span> et <span class="math inline">(b_n)</span> deux suites d’éléments de <span class="math inline">\mathbb{K}</span>. Pour tout <span class="math inline">n \geq 0</span>, en notant <span class="math inline">A_n = \sum_{k=0}^n a_k</span> : <span class="math display">\sum_{k=0}^n a_k b_k = A_n b_n - \sum_{k=0}^{n-1} A_k (b_{k+1} - b_k)</span></p>
 </div>
 <div class="custom-numbered-block custom-example">
@@ -500,7 +512,7 @@ La série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> 
 <p>Soit <span class="math inline">(u_n)_{n \geq n_0}</span> une suite d’éléments de <span class="math inline">E</span>. La série <span class="math inline">\sum u_n</span> converge dans <span class="math inline">E</span> si la suite des sommes partielles <span class="math inline">S_n = \sum_{k=n_0}^n u_k</span> converge vers un vecteur <span class="math inline">S \in E</span> pour la norme <span class="math inline">\|\cdot\|</span>.</p>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.6 — (Propriétés élémentaires et caractérisation coordonnée par coordonnée)</strong></p>
+<p><strong>Proposition 1.7 — (Propriétés élémentaires et caractérisation coordonnée par coordonnée)</strong></p>
 <ol type="1">
 <li><strong>Propriétés de base :</strong> La condition nécessaire <span class="math inline">\lim_{n \to +\infty} u_n = 0_E</span>, la linéarité de la somme et la caractérisation des séries télescopiques s’étendent sans changement aux séries à valeurs dans <span class="math inline">E</span>.</li>
 <li><strong>Convergence coordonnée par coordonnée :</strong> Soit <span class="math inline">\mathcal{B} = (e_1, \ldots, e_p)</span> une base de <span class="math inline">E</span>. Pour tout <span class="math inline">n \geq n_0</span>, écrivons <span class="math inline">u_n = \sum_{i=1}^p u_n^{(i)} e_i</span>. La série <span class="math inline">\sum u_n</span> converge dans <span class="math inline">E</span> si et seulement si, pour tout <span class="math inline">i \in \{1, \ldots, p\}</span>, la série numérique <span class="math inline">\sum u_n^{(i)}</span> converge dans <span class="math inline">\mathbb{K}</span>. Dans ce cas : <span class="math display">\sum_{n=n_0}^{+\infty} u_n = \sum_{i=1}^p \left(\sum_{n=n_0}^{+\infty} u_n^{(i)}\right) e_i</span></li>
@@ -514,7 +526,7 @@ La série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> 
 </ol>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.7 — (Image par une application linéaire)</strong></p>
+<p><strong>Proposition 1.8 — (Image par une application linéaire)</strong></p>
 <p>Soit <span class="math inline">f : E \to F</span> une application linéaire entre espaces vectoriels normés de dimension finie. Si <span class="math inline">\sum u_n</span> converge dans <span class="math inline">E</span>, alors <span class="math inline">\sum f(u_n)</span> converge dans <span class="math inline">F</span> et : <span class="math display">f\left(\sum_{n=n_0}^{+\infty} u_n\right) = \sum_{n=n_0}^{+\infty} f(u_n)</span></p>
 </div>
 <div class="custom-numbered-block custom-example">
@@ -540,7 +552,7 @@ La série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> 
 <p>Enfin, pour tout <span class="math inline">N \geq n_0</span>, l’inégalité triangulaire donne : <span class="math display">\left\|\sum_{n=n_0}^N u_n\right\| \leq \sum_{n=n_0}^N \|u_n\| \leq \sum_{n=n_0}^{+\infty} \|u_n\|</span> On conclut par passage à la limite lorsque <span class="math inline">N \to +\infty</span> par continuité de la norme.</p>
 </div>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.8 — (Critères de convergence absolue)</strong></p>
+<p><strong>Proposition 1.9 — (Critères de convergence absolue)</strong></p>
 <ol type="1">
 <li><strong>Comparaison :</strong> Si <span class="math inline">\|u_n\| \leq v_n</span> à partir d’un certain rang et si <span class="math inline">\sum v_n</span> converge (avec <span class="math inline">v_n \geq 0</span>), alors <span class="math inline">\sum u_n</span> est absolument convergente.</li>
 <li><strong>Règle de d’Alembert vectorielle :</strong> Si <span class="math inline">u_n \neq 0_E</span> à partir d’un certain rang et que <span class="math inline">\lim_{n \to +\infty} \frac{\|u_{n+1}\|}{\|u_n\|} = \ell \in [0, +\infty]</span> :
@@ -574,7 +586,7 @@ La série <span class="math inline">\sum_{n \geq 1} \frac{(-1)^{n-1}}{n}</span> 
 <h2 data-number="1.4" class="anchored" data-anchor-id="application-à-la-série-géométrique-de-neumann-et-à-lexponentielle"><span class="header-section-number">1.4</span> Application à la série géométrique de Neumann et à l’exponentielle</h2>
 <p>Dans ce paragraphe, <span class="math inline">E</span> désigne une <span class="math inline">\mathbb{K}</span>-algèbre normée de dimension finie d’élément neutre <span class="math inline">e</span> (typiquement <span class="math inline">E = \mathcal{M}_n(\mathbb{K})</span> avec <span class="math inline">e = I_n</span>, ou <span class="math inline">E = \mathcal{L}(V)</span> avec <span class="math inline">e = \mathrm{id}_V</span>), munie d’une norme d’algèbre vérifiant : <span class="math display">\forall (x, y) \in E^2, \quad \|x \cdot y\| \leq \|x\| \cdot \|y\|</span></p>
 <div class="custom-numbered-block custom-proposition">
-<p><strong>Proposition 1.9 — (Série géométrique de Neumann)</strong></p>
+<p><strong>Proposition 1.10 — (Série géométrique de Neumann)</strong></p>
 <p>Soit <span class="math inline">a \in E</span>. Si <span class="math inline">\|a\| &lt; 1</span>, alors :</p>
 <ol type="1">
 <li>La série <span class="math inline">\sum_{k=0}^{+\infty} a^k</span> est absolument convergente.</li>
