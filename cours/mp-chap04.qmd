@@ -485,6 +485,7 @@ et la série $\sum c_n$ converge absolument car $|c_n| \leq \sum_{p+q=n} |a_p b_
 
 ::: {.proposition title="(Propriétés algébriques de l'exponentielle dans une algèbre normée)"}
 Soit $E$ une $\mathbb{K}$-algèbre normée de dimension finie d'élément unité $e$.
+
 1. Si $u, v \in E$ **commutent** ($uv = vu$), alors $\exp(u + v) = \exp(u) \exp(v)$.
 2. Pour tout $u \in E$, $\exp(u)$ est **inversible** dans $E$ et $(\exp(u))^{-1} = \exp(-u)$ (car $u$ et $-u$ commutent, et $\exp(0_E) = e$).
 3. Pour tout $u \in E$ et tout $m \in \mathbb{Z}$, $(\exp(u))^m = \exp(mu)$.
