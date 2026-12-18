@@ -301,7 +301,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">19 septembre 2026</p>
+      <p class="date">18 décembre 2026</p>
     </div>
   </div>
   
@@ -353,6 +353,26 @@ window.Quarto = {
 <div class="custom-numbered-block custom-exercise">
 <p><strong>Exercice 10</strong></p>
 <p>Soit <span class="math inline">(f_n)</span> une suite de fonctions continues sur <span class="math inline">[0,1]</span> convergeant uniformément vers <span class="math inline">f</span>. Montrer que si chaque <span class="math inline">f_n</span> est positive, alors <span class="math inline">f</span> est positive.</p>
+</div>
+<div class="custom-numbered-block custom-exercise">
+<p><strong>Exercice 11 — (Application — Série de Neumann et inverse de matrice)</strong></p>
+<p>On munit <span class="math inline">\mathcal{M}_2(\mathbb{R})</span> d’une norme d’algèbre sous-multiplicative (par exemple la norme <span class="math inline">\|M\| = \max_{1 \leq i \leq 2} \sum_{j=1}^2 |m_{ij}|</span>).</p>
+<p>On considère la matrice : <span class="math display">A = \begin{pmatrix} 1/4 &amp; 1/4 \\ -1/4 &amp; 1/4 \end{pmatrix}</span></p>
+<ol type="1">
+<li>Vérifier que <span class="math inline">\|A\| &lt; 1</span>. En déduire que <span class="math inline">I_2 - A</span> est inversible et que : <span class="math display">(I_2 - A)^{-1} = \sum_{n=0}^{+\infty} A^n</span></li>
+<li>Pour tout <span class="math inline">t \in ]-2, 2[</span>, justifier que l’application <span class="math inline">f : t \mapsto (I_2 - tA)^{-1}</span> est bien définie et continue sur <span class="math inline">]-2, 2[</span>.</li>
+<li>Donner une majoration de <span class="math inline">\left\| (I_2 - A)^{-1} - (I_2 + A + A^2) \right\|</span> en fonction de <span class="math inline">\|A\|</span>.</li>
+</ol>
+</div>
+<div class="custom-numbered-block custom-exercise">
+<p><strong>Exercice 12 — (Application — Exponentielle de matrice et système différentiel)</strong></p>
+<p>Soit <span class="math inline">A = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix} \in \mathcal{M}_2(\mathbb{R})</span>.</p>
+<ol type="1">
+<li>Calculer <span class="math inline">A^2</span>, puis déterminer <span class="math inline">A^n</span> pour tout <span class="math inline">n \in \mathbb{N}</span> selon la parité de <span class="math inline">n</span>.</li>
+<li>En déduire l’expression explicite de <span class="math inline">e_A(t) = \exp(tA)</span> pour tout <span class="math inline">t \in \mathbb{R}</span>.</li>
+<li>Vérifier par le calcul direct que <span class="math inline">e_A'(t) = A \exp(tA) = \exp(tA) A</span> et retrouver les formules d’addition trigonométriques à l’aide de la relation : <span class="math display">\forall (s, t) \in \mathbb{R}^2, \quad e_A(t + s) = e_A(t) e_A(s)</span></li>
+<li>Résoudre sur <span class="math inline">\mathbb{R}</span> le système différentiel <span class="math inline">X'(t) = AX(t)</span> avec la condition initiale <span class="math inline">X(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}</span>.</li>
+</ol>
 </div>
 <section id="cours" class="level1 unnumbered">
 <h1 class="unnumbered">Cours</h1>
