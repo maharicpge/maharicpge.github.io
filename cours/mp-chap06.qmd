@@ -278,6 +278,56 @@ $$\lim_{x \to a} \left(\lim_{n \to +\infty} f_n(x)\right) = \lim_{n \to +\infty}
 
 :::
 
+::: {.proof title="(Démonstration du théorème de la double limite — via Bolzano-Weierstrass)"}
+
+Nous rédigeons la démonstration dans le cas où $a \in F$ (le cas $a = \pm\infty$ lorsque $X \subset \mathbb{R}$ se traite de manière analogue en remplaçant les boules $\|x - a\| < \delta$ par des intervalles $x > A$ ou $x < A$).
+
+1. **La suite $(\ell_n)_{n \geq 0}$ est bornée.**
+
+   Par convergence uniforme de $(f_n)$ vers $f$ sur $X$, il existe un rang $N \in \mathbb{N}$ tel que :
+   $$\forall n \geq N, \quad \forall x \in X, \quad \|f_n(x) - f(x)\| \leq 1$$
+   En particulier, pour tout $n \geq N$ et tout $x \in X$ :
+   $$\|f_n(x) - f_N(x)\| \leq \|f_n(x) - f(x)\| + \|f(x) - f_N(x)\| \leq 2$$
+   En faisant tendre $x$ vers $a$ dans cette inégalité, on obtient par passage à la limite :
+   $$\forall n \geq N, \quad \|\ell_n - \ell_N\| \leq 2$$
+   Ainsi, pour tout $n \geq N$, $\|\ell_n\| \leq \|\ell_N\| + 2$. La suite $(\ell_n)$ est donc **bornée** dans $E$.
+
+2. **Extraction d'une valeur d'adhérence.**
+
+   Puisque $E$ est un espace vectoriel normé de dimension finie, toute suite bornée de $E$ admet une sous-suite convergente (théorème de Bolzano-Weierstrass). Il existe donc une application strictement croissante $\varphi : \mathbb{N} \to \mathbb{N}$ et un élément $\ell \in E$ tels que :
+   $$\ell_{\varphi(k)} \xrightarrow[k \to +\infty]{} \ell$$
+
+3. **Convergence de $f(x)$ vers $\ell$ lorsque $x \to a$.**
+
+   Soit $\varepsilon > 0$.
+   - Par convergence uniforme de $(f_n)$ vers $f$ sur $X$, il existe $N_1 \in \mathbb{N}$ tel que :
+     $$\forall n \geq N_1, \quad \forall x \in X, \quad \|f(x) - f_n(x)\| < \frac{\varepsilon}{3}$$
+   - Puisque $\ell_{\varphi(k)} \to \ell$ et $\varphi(k) \to +\infty$, il existe un entier $k \in \mathbb{N}$ tel que, en posant $n_0 = \varphi(k)$, on ait $n_0 \geq N_1$ et :
+     $$\|\ell_{n_0} - \ell\| < \frac{\varepsilon}{3}$$
+   - Puisque $\lim_{x \to a} f_{n_0}(x) = \ell_{n_0}$, il existe $\delta > 0$ tel que :
+     $$\forall x \in X, \quad \|x - a\| < \delta \implies \|f_{n_0}(x) - \ell_{n_0}\| < \frac{\varepsilon}{3}$$
+
+   Alors, pour tout $x \in X$ tel que $\|x - a\| < \delta$, l'inégalité triangulaire donne :
+   $$\|f(x) - \ell\| \leq \|f(x) - f_{n_0}(x)\| + \|f_{n_0}(x) - \ell_{n_0}\| + \|\ell_{n_0} - \ell\| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$$
+   Ce qui prouve que $\lim_{x \to a} f(x) = \ell$.
+
+4. **Convergence de toute la suite $(\ell_n)_{n \geq 0}$ vers $\ell$.**
+
+   Soit $\varepsilon > 0$.
+   - Par convergence uniforme de $(f_n)$ vers $f$ sur $X$, il existe $N_2 \in \mathbb{N}$ tel que :
+     $$\forall n \geq N_2, \quad \forall x \in X, \quad \|f_n(x) - f(x)\| \leq \frac{\varepsilon}{2}$$
+   - Comme $\lim_{x \to a} f(x) = \ell$, il existe $\delta' > 0$ tel que :
+     $$\forall x \in X, \quad \|x - a\| < \delta' \implies \|f(x) - \ell\| < \frac{\varepsilon}{2}$$
+
+   Alors, pour tout $n \geq N_2$ et tout $x \in X$ tel que $\|x - a\| < \delta'$ :
+   $$\|f_n(x) - \ell\| \leq \|f_n(x) - f(x)\| + \|f(x) - \ell\| < \varepsilon$$
+   En faisant tendre $x$ vers $a$, on obtient par passage à la limite :
+   $$\forall n \geq N_2, \quad \|\ell_n - \ell\| \leq \varepsilon$$
+   Ainsi, la suite $(\ell_n)$ tout entière converge vers $\ell$, et on conclut :
+   $$\lim_{x \to a} \left(\lim_{n \to +\infty} f_n(x)\right) = \lim_{n \to +\infty} \left(\lim_{x \to a} f_n(x)\right)$$
+
+:::
+
 ::: {.example}
 
 Calculons $\lim_{x \to +\infty} \lim_{n \to +\infty} \frac{n x}{n x + e^{-x}}$ ou plus classiquement, considérons la suite de fonctions définies sur $[0, +\infty[$ par :
