@@ -701,6 +701,94 @@ Soit $(f_n)$ une suite de fonctions de classe $\mathcal{C}^1$ sur $[0,1]$ telle 
 
 :::
 
+::: {.exercise title="(Application de synthèse — Étude de la fonction zêta de Riemann)"}
+
+On considère la fonction zêta de Riemann définie par :
+$$\zeta(x) = \sum_{n=1}^{+\infty} \frac{1}{n^x}$$
+
+1. **Domaine de définition.** Déterminer l'ensemble de définition $\mathcal{D}$ de $\zeta$.
+2. **Convergence normale et continuité.** Montrer que pour tout $a > 1$, la série définissant $\zeta$ converge normalement sur $[a, +\infty[$. En déduire que $\zeta$ est continue sur $\mathcal{D}$.
+3. **Limites aux bornes.**
+   a. Déterminer $\lim_{x \to +\infty} \zeta(x)$.
+   b. En comparant $\zeta(x)$ à une intégrale, montrer que :
+      $$\forall x > 1, \quad \frac{1}{x - 1} \leq \zeta(x) \leq 1 + \frac{1}{x - 1}$$
+      En déduire $\lim_{x \to 1^+} \zeta(x)$ ainsi qu'un équivalent simple de $\zeta(x)$ au voisinage de $1^+$.
+4. **Régularité $\mathcal{C}^\infty$ et variations.**
+   a. Montrer que $\zeta$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ et donner l'expression de $\zeta^{(p)}(x)$ pour tout $p \in \mathbb{N}$ et tout $x > 1$.
+   b. Dresser le tableau de variations complet de $\zeta$ sur $]1, +\infty[$ et étudier sa convexité.
+
+:::
+
+::: {.solution title="(Correction)"}
+
+1. **Domaine de définition.**
+   Pour $x \in \mathbb{R}$ fixé, la série $\sum_{n \geq 1} \frac{1}{n^x}$ est une série de Riemann. Elle converge si et seulement si $x > 1$.
+   Ainsi, l'ensemble de définition de $\zeta$ est :
+   $$\mathcal{D} = ]1, +\infty[$$
+
+2. **Convergence normale et continuité.**
+   Posons, pour tout $n \geq 1$ et tout $x > 1$, $u_n(x) = \frac{1}{n^x} = e^{-x \ln n}$.
+   Soit $a > 1$. Pour tout $n \geq 1$ et tout $x \in [a, +\infty[$, on a $x \ln n \geq a \ln n$ (car $\ln n \geq 0$), d'où :
+   $$0 < u_n(x) = e^{-x \ln n} \leq e^{-a \ln n} = \frac{1}{n^a}$$
+   Ainsi, $\|u_n\|_{\infty, [a, +\infty[} \leq \frac{1}{n^a}$. Comme $a > 1$, la série numérique $\sum \frac{1}{n^a}$ converge.
+   Par le critère de comparaison, la série $\sum u_n$ **converge normalement** (et donc uniformément) sur $[a, +\infty[$.
+
+   Chaque fonction $u_n$ étant continue sur $[a, +\infty[$, le théorème de continuité de la somme d'une série uniformément convergente assure que $\zeta$ est continue sur $[a, +\infty[$ pour tout $a > 1$.
+   Comme tout point $x_0 \in ]1, +\infty[$ appartient à un tel intervalle (par exemple en prenant $a = \frac{1 + x_0}{2} > 1$), $\zeta$ est **continue sur $]1, +\infty[$**.
+
+3. **Limites aux bornes.**
+   a. **En $+\infty$ :**
+      La série $\sum u_n$ converge uniformément sur $[2, +\infty[$ (d'après la question 2 avec $a = 2$).
+      De plus, pour tout $n \geq 1$, $u_n(x) = \frac{1}{n^x}$ admet une limite lorsque $x \to +\infty$ :
+      $$\lim_{x \to +\infty} u_1(x) = 1 \qquad \text{et} \qquad \forall n \geq 2, \quad \lim_{x \to +\infty} u_n(x) = 0$$
+      D'après le théorème d'interversion limite-somme :
+      $$\lim_{x \to +\infty} \zeta(x) = \sum_{n=1}^{+\infty} \lim_{x \to +\infty} u_n(x) = 1 + 0 = 1$$
+
+   b. **En $1^+$ :**
+      Soit $x > 1$. La fonction $t \mapsto \frac{1}{t^x}$ est continue, positive et décroissante sur $[1, +\infty[$.
+      Pour tout entier $k \geq 1$ et tout $t \in [k, k+1]$ :
+      $$\frac{1}{(k+1)^x} \leq \frac{1}{t^x} \leq \frac{1}{k^x}$$
+      En intégrant sur $[k, k+1]$ (de longueur $1$) :
+      $$\frac{1}{(k+1)^x} \leq \int_k^{k+1} \frac{dt}{t^x} \leq \frac{1}{k^x}$$
+      En sommant de $k = 1$ à $N$ et en utilisant la relation de Chasles :
+      $$\sum_{k=2}^{N+1} \frac{1}{k^x} \leq \int_1^{N+1} \frac{dt}{t^x} \leq \sum_{k=1}^N \frac{1}{k^x}$$
+      Or, pour $x > 1$ :
+      $$\int_1^{N+1} \frac{dt}{t^x} = \left[ \frac{t^{1-x}}{1-x} \right]_1^{N+1} = \frac{1 - (N+1)^{1-x}}{x - 1} \xrightarrow[N \to +\infty]{} \frac{1}{x - 1}$$
+      Par passage à la limite lorsque $N \to +\infty$, on obtient :
+      $$\zeta(x) - 1 \leq \frac{1}{x - 1} \leq \zeta(x)$$
+      ce qui équivaut à :
+      $$\forall x > 1, \quad \frac{1}{x - 1} \leq \zeta(x) \leq 1 + \frac{1}{x - 1}$$
+
+      Par comparaison, $\lim_{x \to 1^+} \zeta(x) = +\infty$.
+      En multipliant l'encadrement par $(x - 1) > 0$, il vient :
+      $$1 \leq (x - 1)\zeta(x) \leq 1 + (x - 1)$$
+      D'après le théorème des gendarmes, $\lim_{x \to 1^+} (x - 1)\zeta(x) = 1$, soit :
+      $$\zeta(x) \underset{x \to 1^+}{\sim} \frac{1}{x - 1}$$
+
+4. **Régularité $\mathcal{C}^\infty$, variations et convexité.**
+   a. **Classe $\mathcal{C}^\infty$ :**
+      Pour tout $n \geq 1$, la fonction $u_n : x \mapsto e^{-x \ln n}$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$, et pour tout $p \in \mathbb{N}$ :
+      $$u_n^{(p)}(x) = (-\ln n)^p e^{-x \ln n} = \frac{(-\ln n)^p}{n^x}$$
+      Soit $p \in \mathbb{N}$ et soit $[a, b]$ un segment quelconque contenu dans $]1, +\infty[$ (donc $a > 1$). Pour tout $x \in [a, b]$ et tout $n \geq 1$ :
+      $$|u_n^{(p)}(x)| \leq \frac{(\ln n)^p}{n^a}$$
+      Posons $\alpha = \frac{a + 1}{2}$, de sorte que $1 < \alpha < a$ et $a - \alpha > 0$. Par croissances comparées :
+      $$n^\alpha \cdot \frac{(\ln n)^p}{n^a} = \frac{(\ln n)^p}{n^{a - \alpha}} \xrightarrow[n \to +\infty]{} 0$$
+      donc $\frac{(\ln n)^p}{n^a} = o\!\left(\frac{1}{n^\alpha}\right)$. Comme $\alpha > 1$, la série de Riemann $\sum \frac{1}{n^\alpha}$ converge, et par comparaison la série numérique $\sum \frac{(\ln n)^p}{n^a}$ converge.
+
+      Ainsi, pour tout $p \in \mathbb{N}$, la série $\sum u_n^{(p)}$ **converge normalement** (donc uniformément) sur tout segment de $]1, +\infty[$.
+      D'après le théorème d'extension à la classe $\mathcal{C}^p$ (valable pour tout $p \in \mathbb{N}$), la fonction $\zeta$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ et :
+      $$\forall p \in \mathbb{N}, \quad \forall x > 1, \quad \zeta^{(p)}(x) = (-1)^p \sum_{n=1}^{+\infty} \frac{(\ln n)^p}{n^x}$$
+
+   b. **Variations et convexité :**
+      - Pour $p = 1$ et tout $x > 1$ :
+        $$\zeta'(x) = -\sum_{n=2}^{+\infty} \frac{\ln n}{n^x} < 0$$
+        (car tous les termes sont strictement positifs pour $n \geq 2$). La fonction $\zeta$ est donc **strictement décroissante** sur $]1, +\infty[$, variant de $+\infty$ (en $1^+$) à $1$ (en $+\infty$).
+      - Pour $p = 2$ et tout $x > 1$ :
+        $$\zeta''(x) = \sum_{n=2}^{+\infty} \frac{(\ln n)^2}{n^x} > 0$$
+        La fonction $\zeta$ est donc **strictement convexe** sur $]1, +\infty[$.
+
+:::
+
 # Document en PDF {-}
 📝 [**Chapitre 06 : Suites et séries de fonctions**](PDF/mp-chap06.pdf)
 
