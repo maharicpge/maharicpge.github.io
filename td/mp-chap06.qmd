@@ -59,6 +59,31 @@ Soit $f : [a,b] \to \mathbb{R}$ continue. Montrer (théorème de Weierstrass, ad
 Soit $(f_n)$ une suite de fonctions continues sur $[0,1]$ convergeant uniformément vers $f$. Montrer que si chaque $f_n$ est positive, alors $f$ est positive.
 :::
 
+::: {.exercise title="(Application — Série de Neumann et inverse de matrice)"}
+
+On munit $\mathcal{M}_2(\mathbb{R})$ d'une norme d'algèbre sous-multiplicative (par exemple la norme $\|M\| = \max_{1 \leq i \leq 2} \sum_{j=1}^2 |m_{ij}|$).
+
+On considère la matrice :
+$$A = \begin{pmatrix} 1/4 & 1/4 \\ -1/4 & 1/4 \end{pmatrix}$$
+
+1. Vérifier que $\|A\| < 1$. En déduire que $I_2 - A$ est inversible et que :
+   $$(I_2 - A)^{-1} = \sum_{n=0}^{+\infty} A^n$$
+2. Pour tout $t \in ]-2, 2[$, justifier que l'application $f : t \mapsto (I_2 - tA)^{-1}$ est bien définie et continue sur $]-2, 2[$.
+3. Donner une majoration de $\left\| (I_2 - A)^{-1} - (I_2 + A + A^2) \right\|$ en fonction de $\|A\|$.
+
+:::
+
+::: {.exercise title="(Application — Exponentielle de matrice et système différentiel)"}
+
+Soit $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in \mathcal{M}_2(\mathbb{R})$.
+
+1. Calculer $A^2$, puis déterminer $A^n$ pour tout $n \in \mathbb{N}$ selon la parité de $n$.
+2. En déduire l'expression explicite de $e_A(t) = \exp(tA)$ pour tout $t \in \mathbb{R}$.
+3. Vérifier par le calcul direct que $e_A'(t) = A \exp(tA) = \exp(tA) A$ et retrouver les formules d'addition trigonométriques à l'aide de la relation :
+   $$\forall (s, t) \in \mathbb{R}^2, \quad e_A(t + s) = e_A(t) e_A(s)$$
+4. Résoudre sur $\mathbb{R}$ le système différentiel $X'(t) = AX(t)$ avec la condition initiale $X(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+
+:::
 # Cours {-}
 📝 [**Chapitre 06 : Suites et séries de fonctions**](../cours/mp-chap06.qmd)
 

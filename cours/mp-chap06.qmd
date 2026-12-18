@@ -64,6 +64,15 @@ Pour $f, g \in \mathcal{B}(X, E)$ et $\lambda \in \mathbb{K}$ :
 
 :::
 
+::: {.example}
+
+Soient $f(x) = \sin(x)$ et $g(x) = 2\cos(x)$ définies sur $\mathbb{R}$. Elles sont bornées et $\|f\|_\infty = 1$, $\|g\|_\infty = 2$.
+Par l'inégalité triangulaire et l'homogénéité :
+$$\|3f - g\|_\infty \leq \|3f\|_\infty + \|-g\|_\infty = 3\|f\|_\infty + \|g\|_\infty = 3 + 2 = 5$$
+(En réalité, $\|3f - g\|_\infty = \sqrt{3^2 + (-2)^2} = \sqrt{13} < 5$.)
+
+:::
+
 # Suites de fonctions
 
 ## Convergence simple
@@ -119,9 +128,11 @@ $$f_n - f \in \mathcal{B}(X, E) \text{ à partir d'un certain rang} \quad \text{
 
 ::: {.example}
 
-La suite $f_n(x) = \frac{x}{n}$ sur $\mathbb{R}$ converge uniformément vers $0$ sur tout intervalle borné $[a,b]$, mais pas sur $\mathbb{R}$ tout entier.
+Considérons la suite $f_n(x) = \frac{\sin(nx)}{n}$ sur $\mathbb{R}$. Elle converge simplement vers $f = 0$.
+Pour tout $x \in \mathbb{R}$, $|f_n(x) - 0| \leq \frac{1}{n}$, donc $f_n$ est bornée et $\|f_n - 0\|_\infty \leq \frac{1}{n} \xrightarrow[n \to +\infty]{} 0$.
+Ainsi, $(f_n)$ converge uniformément vers $0$ sur $\mathbb{R}$.
 
-Sur $\mathbb{R}$ : $\sup_{x \in \mathbb{R}} \left|\frac{x}{n}\right| = +\infty$, donc $\|f_n\|_\infty = +\infty$.
+À l'inverse, la suite $g_n(x) = \frac{x}{n}$ sur $\mathbb{R}$ converge uniformément vers $0$ sur tout intervalle borné $[a,b]$, mais pas sur $\mathbb{R}$ tout entier car $\sup_{x \in \mathbb{R}} \left|\frac{x}{n}\right| = +\infty$.
 
 :::
 
@@ -138,6 +149,14 @@ La convergence uniforme implique la convergence simple.
 Si $(f_n)$ converge uniformément vers $f$, alors pour tout $\varepsilon > 0$, il existe $N$ tel que pour tout $n \geq N$ et tout $x \in X$ :
 $$\|f_n(x) - f(x)\| < \varepsilon$$
 En particulier, pour tout $x$ fixé, on a $f_n(x) \to f(x)$.
+
+:::
+
+::: {.example}
+
+La suite $f_n(x) = \frac{x}{1 + n^2 x^2}$ sur $\mathbb{R}$ vérifie, en posant $t = n|x| \geq 0$ :
+$$|f_n(x)| = \frac{1}{n} \cdot \frac{t}{1 + t^2} \leq \frac{1}{2n}$$
+car $1 + t^2 \geq 2t$. Ainsi $\|f_n\|_\infty \leq \frac{1}{2n} \to 0$ : la suite converge uniformément vers $0$ sur $\mathbb{R}$, donc elle converge en particulier simplement vers $0$ sur $\mathbb{R}$.
 
 :::
 
@@ -182,6 +201,15 @@ $$\|R_n\|_\infty \xrightarrow[n \to +\infty]{} 0$$
 
 :::
 
+::: {.example}
+
+Considérons la série alternée $\sum \frac{(-1)^n}{n + x^2}$ sur $\mathbb{R}$.
+Pour tout $x \in \mathbb{R}$, la suite $\left(\frac{1}{n + x^2}\right)_{n \geq 1}$ est positive, décroissante et tend vers $0$. D'après le critère spécial des séries alternées (CSSA), la série converge simplement sur $\mathbb{R}$ et son reste vérifie :
+$$\forall x \in \mathbb{R}, \quad |R_n(x)| \leq \frac{1}{n + 1 + x^2} \leq \frac{1}{n + 1}$$
+D'où $\|R_n\|_\infty \leq \frac{1}{n+1} \xrightarrow[n \to +\infty]{} 0$. La série converge donc uniformément sur $\mathbb{R}$ (bien qu'elle ne converge pas normalement).
+
+:::
+
 ## Convergence normale
 
 ::: {.definition title="(Convergence normale)"}
@@ -202,8 +230,15 @@ La convergence normale implique la convergence uniforme (et donc la convergence 
 Supposons que $\sum \|u_n\|_\infty$ converge. Pour tout $x \in X$ :
 $$\|u_n(x)\| \leq \|u_n\|_\infty$$
 Par le critère de comparaison, $\sum u_n(x)$ converge absolument. De plus, pour les restes :
-$$\|R_n(x)\| = \left\|\sum_{k=n+1}^{+\infty} u_k(x)\right\| \leq \sum_{k=n+1}^{+\infty} \|u_n(x)\| \leq \sum_{k=n+1}^{+\infty} \|u_k\|_\infty$$
+$$\|R_n(x)\| = \left\|\sum_{k=n+1}^{+\infty} u_k(x)\right\| \leq \sum_{k=n+1}^{+\infty} \|u_k(x)\| \leq \sum_{k=n+1}^{+\infty} \|u_k\|_\infty$$
 Donc $\|R_n\|_\infty \leq \sum_{k=n+1}^{+\infty} \|u_k\|_\infty \to 0$.
+
+:::
+
+::: {.example}
+
+La série $\sum_{n=1}^{+\infty} \frac{\sin(nx)}{n^2}$ vérifie $\left\|\frac{\sin(nx)}{n^2}\right\|_\infty \leq \frac{1}{n^2}$ sur $\mathbb{R}$.
+Comme la série de Riemann $\sum \frac{1}{n^2}$ converge, la série $\sum \frac{\sin(nx)}{n^2}$ converge normalement sur $\mathbb{R}$, et par conséquent elle converge uniformément et simplement sur $\mathbb{R}$.
 
 :::
 
@@ -218,11 +253,73 @@ $$\forall n \in \mathbb{N}, \quad \|u_n\|_\infty \leq \alpha_n$$
 
 La série $\sum_{n=0}^{+\infty} \frac{x^n}{n!}$ converge normalement sur tout segment $[-A, A]$ car :
 $$\left\|\frac{x^n}{n!}\right\|_\infty \leq \frac{A^n}{n!}$$
-et la série $\sum \frac{A^n}{n!}$ converge (série entière de rayon infini).
+et la série $\sum \frac{A^n}{n!}$ converge (série exponentielle).
 
 :::
 
 # Stabilité des propriétés par passage à la limite
+
+## Théorème de la double limite
+
+::: {.theorem title="(Interversion de deux limites pour une suite)"}
+
+Soit $(f_n)_{n \geq 0}$ une suite de fonctions de $X$ dans $E$ (où $X$ est une partie d'un espace normé $F$, ou $X \subset \mathbb{R}$) et $a$ un point adhérent à $X$ (éventuellement $a = \pm\infty$ si $X \subset \mathbb{R}$). On suppose que :
+
+1. La suite $(f_n)$ converge uniformément sur $X$ vers une fonction $f$.
+2. Pour tout $n \in \mathbb{N}$, $f_n(x)$ admet une limite $\ell_n \in E$ lorsque $x \to a$.
+
+Alors :
+
+- La suite $(\ell_n)_{n \geq 0}$ converge dans $E$ vers une limite $\ell$.
+- La fonction $f(x)$ admet $\ell$ pour limite lorsque $x \to a$.
+
+En résumé, on peut intervertir les deux limites :
+$$\lim_{x \to a} \left(\lim_{n \to +\infty} f_n(x)\right) = \lim_{n \to +\infty} \left(\lim_{x \to a} f_n(x)\right)$$
+
+:::
+
+::: {.example}
+
+Calculons $\lim_{x \to +\infty} \lim_{n \to +\infty} \frac{n x}{n x + e^{-x}}$ ou plus classiquement, considérons la suite de fonctions définies sur $[0, +\infty[$ par :
+$$f_n(x) = \left(1 + \frac{x}{n}\right)^n \quad \text{?}$$
+*(Attention : la convergence vers $e^x$ n'est pas uniforme sur $\mathbb{R}^+$.)*
+
+Prenons plutôt la suite définie sur $]0, +\infty[$ par :
+$$f_n(x) = \frac{\sin(x)}{x + \frac{1}{n}} \quad \text{ou} \quad g_n(x) = \frac{1 - e^{-nx}}{n x}$$
+Un exemple très parlant est $f_n(x) = \frac{e^{-x}}{1 + \frac{x}{n}}$ sur $[0, +\infty[$.
+Pour tout $x \geq 0$ :
+$$|f_n(x) - e^{-x}| = e^{-x} \frac{x/n}{1 + x/n} \leq \frac{x e^{-x}}{n} \leq \frac{1}{en}$$
+(car $\sup_{x \geq 0} x e^{-x} = e^{-1}$ atteint en $x=1$). Donc $(f_n)$ converge uniformément vers $f(x) = e^{-x}$ sur $[0, +\infty[$.
+De plus, pour tout $n \geq 1$, $\lim_{x \to +\infty} f_n(x) = 0$.
+D'après le théorème de la double limite :
+$$\lim_{x \to +\infty} f(x) = \lim_{n \to +\infty} \left(\lim_{x \to +\infty} f_n(x)\right) = 0$$
+
+:::
+
+::: {.corollary title="(Interversion limite-somme pour une série)"}
+
+Soit $\sum u_n$ une série de fonctions de $X$ dans $E$ et $a$ un point adhérent à $X$ (éventuellement $a = \pm\infty$). On suppose que :
+
+1. La série $\sum u_n$ converge uniformément sur $X$ vers une somme $S$.
+2. Pour tout $n \in \mathbb{N}$, $u_n(x)$ admet une limite $\ell_n \in E$ lorsque $x \to a$.
+
+Alors la série numérique $\sum \ell_n$ converge, $S$ admet une limite en $a$, et :
+$$\lim_{x \to a} \left(\sum_{n=0}^{+\infty} u_n(x)\right) = \sum_{n=0}^{+\infty} \left(\lim_{x \to a} u_n(x)\right) = \sum_{n=0}^{+\infty} \ell_n$$
+
+:::
+
+::: {.example}
+
+Considérons la fonction zêta de Riemann définie pour $x > 1$ par $\zeta(x) = \sum_{n=1}^{+\infty} \frac{1}{n^x}$. Déterminons sa limite lorsque $x \to +\infty$.
+Pour tout $x \in [2, +\infty[$ et tout $n \geq 1$ :
+$$0 \leq \frac{1}{n^x} \leq \frac{1}{n^2}$$
+La série numérique $\sum \frac{1}{n^2}$ converge, donc la série de fonctions $\sum \frac{1}{n^x}$ converge normalement (et donc uniformément) sur $[2, +\infty[$.
+De plus, pour tout $n \geq 1$ :
+$$\lim_{x \to +\infty} \frac{1}{n^x} = \begin{cases} 1 & \text{si } n = 1 \\ 0 & \text{si } n \geq 2 \end{cases}$$
+D'après le théorème d'interversion limite-somme :
+$$\lim_{x \to +\infty} \zeta(x) = \sum_{n=1}^{+\infty} \lim_{x \to +\infty} \frac{1}{n^x} = 1 + 0 = 1$$
+
+:::
 
 ## Continuité de la limite
 
@@ -247,6 +344,14 @@ $$\|f(x) - f(x_0)\| \leq \|f(x) - f_N(x)\| + \|f_N(x) - f_N(x_0)\| + \|f_N(x_0) 
 
 :::
 
+::: {.example}
+
+La suite de fonctions continues $f_n(x) = \sqrt{x^2 + \frac{1}{n}}$ converge uniformément sur $\mathbb{R}$ vers $f(x) = |x|$ car :
+$$\forall x \in \mathbb{R}, \quad 0 \leq \sqrt{x^2 + \frac{1}{n}} - |x| = \frac{1/n}{\sqrt{x^2 + 1/n} + |x|} \leq \frac{1}{\sqrt{n}} \xrightarrow[n \to +\infty]{} 0$$
+Par continuité de la limite uniforme, on retrouve que la fonction $x \mapsto |x|$ est continue sur $\mathbb{R}$.
+
+:::
+
 ::: {.example title="(Contre-exemple : convergence simple ne préserve pas la continuité)"}
 
 La suite $f_n(x) = x^n$ sur $[0,1]$ est composée de fonctions continues mais converge simplement vers :
@@ -260,6 +365,31 @@ qui n'est pas continue en $x = 1$.
 ::: {.corollary title="(Continuité de la somme)"}
 
 Si la série $\sum u_n$ converge uniformément sur $X$ vers $S$ et si chaque $u_n$ est continue sur $X$, alors $S$ est continue sur $X$.
+
+:::
+
+::: {.example}
+
+La fonction $S(x) = \sum_{n=0}^{+\infty} \frac{\cos(nx)}{2^n}$ est définie et continue sur $\mathbb{R}$.
+En effet, chaque fonction $u_n(x) = \frac{\cos(nx)}{2^n}$ est continue sur $\mathbb{R}$, et $\|u_n\|_\infty \leq \frac{1}{2^n}$. Comme la série géométrique $\sum \frac{1}{2^n}$ converge, $\sum u_n$ converge normalement (donc uniformément) sur $\mathbb{R}$, ce qui assure la continuité de $S$ sur $\mathbb{R}$.
+
+:::
+
+::: {.example title="(Continuité de $a \mapsto (e-a)^{-1}$ et de $\exp$ dans une algèbre normée)"}
+
+Soit $(\mathcal{A}, \|\cdot\|)$ une algèbre normée unitaire de dimension finie sur $\mathbb{K}$ ($\mathbb{R}$ ou $\mathbb{C}$), d'unité $e$ (on suppose la norme sous-multiplicative : $\|xy\| \leq \|x\|\|y\|$, ce qui est le cas pour les normes d'algèbre usuelles, par exemple sur $\mathcal{M}_n(\mathbb{K})$).
+
+1. **Continuité de $\varphi : a \mapsto (e - a)^{-1}$ sur la boule unité ouverte $B = \{a \in \mathcal{A} \mid \|a\| < 1\}$.**
+   - Pour tout $a \in B$, la série géométrique $\sum_{n=0}^{+\infty} a^n$ converge absolument dans $\mathcal{A}$ (car $\|a^n\| \leq \|a\|^n$ et $\sum \|a\|^n < +\infty$), et sa somme est $(e - a)^{-1}$.
+   - Fixons $r \in [0, 1[$ et considérons la boule fermée $\overline{B}(0, r) = \{a \in \mathcal{A} \mid \|a\| \leq r\}$. Pour tout $n \in \mathbb{N}$ et tout $a \in \overline{B}(0, r)$, on a $\|a^n\| \leq r^n$, avec $\sum r^n < +\infty$ : la série $\sum a^n$ **converge normalement** (donc uniformément) sur $\overline{B}(0, r)$.
+   - Chaque fonction $a \mapsto a^n$ étant continue sur $\mathcal{A}$ (par continuité du produit en dimension finie), le théorème de continuité de la somme d'une série uniformément convergente entraîne que $\varphi$ est continue sur $\overline{B}(0, r)$.
+   - Comme tout point $a_0 \in B$ appartient à une telle boule fermée (en choisissant $r = \frac{\|a_0\| + 1}{2} < 1$), $\varphi$ est continue sur $B$ tout entier.
+
+2. **Continuité de $\exp : a \mapsto \exp(a) = \sum_{n=0}^{+\infty} \frac{a^n}{n!}$ sur $\mathcal{A}$.**
+   - Fixons $R > 0$ et plaçons-nous sur la boule fermée $\overline{B}(0, R)$. Pour tout $a \in \overline{B}(0, R)$ et tout $n \in \mathbb{N}$, on a :
+     $$\left\|\frac{a^n}{n!}\right\| \leq \frac{R^n}{n!}$$
+   - La série numérique $\sum \frac{R^n}{n!}$ converge, donc la série de fonctions $\sum \frac{a^n}{n!}$ **converge normalement** (donc uniformément) sur $\overline{B}(0, R)$.
+   - Chaque terme $a \mapsto \frac{a^n}{n!}$ étant continu sur $\mathcal{A}$, la somme $\exp$ est continue sur $\overline{B}(0, R)$ pour tout $R > 0$, donc continue sur $\mathcal{A}$ tout entier.
 
 :::
 
@@ -280,6 +410,15 @@ Comme $\|f - f_n\|_\infty \to 0$, on conclut.
 
 :::
 
+::: {.example}
+
+Pour $n \geq 1$, posons $f_n(t) = \frac{1}{1 + \frac{t^2}{n}}$ sur $[0, 1]$. Les fonctions $f_n$ sont continues sur $[0, 1]$ et :
+$$|f_n(t) - 1| = \frac{t^2/n}{1 + t^2/n} \leq \frac{1}{n} \xrightarrow[n \to +\infty]{} 0$$
+Donc $(f_n)$ converge uniformément vers la fonction constante $1$ sur $[0, 1]$. On en déduit :
+$$\lim_{n \to +\infty} \int_0^1 \frac{dt}{1 + \frac{t^2}{n}} = \int_0^1 1\, dt = 1$$
+
+:::
+
 ::: {.corollary title="(Intégration terme à terme)"}
 
 Si la série $\sum u_n$ converge uniformément sur $[a,b]$ vers $S$ et si chaque $u_n$ est continue sur $[a,b]$, alors :
@@ -287,9 +426,18 @@ $$\int_a^b S(t)\, dt = \sum_{n=0}^{+\infty} \int_a^b u_n(t)\, dt$$
 
 :::
 
+::: {.example}
+
+Pour tout $x \in [0, \frac{1}{2}]$, on a $\frac{1}{1 + t} = \sum_{n=0}^{+\infty} (-1)^n t^n$.
+Comme $|(-1)^n t^n| \leq \left(\frac{1}{2}\right)^n$, la série converge normalement (donc uniformément) sur $[0, x] \subset [0, \frac{1}{2}]$.
+Par intégration terme à terme sur $[0, x]$ :
+$$\ln(1 + x) = \int_0^x \frac{dt}{1+t} = \sum_{n=0}^{+\infty} \int_0^x (-1)^n t^n\, dt = \sum_{n=0}^{+\infty} \frac{(-1)^n x^{n+1}}{n+1}$$
+
+:::
+
 ## Dérivation de la limite
 
-::: {.theorem title="(Dérivation de la limite)"}
+::: {.theorem title="(Dérivation de la limite — Classe $\mathcal{C}^1$)"}
 
 Soit $(f_n)_{n \geq 0}$ une suite de fonctions de classe $\mathcal{C}^1$ sur $I$ telles que :
 
@@ -300,7 +448,18 @@ Alors $f$ est de classe $\mathcal{C}^1$ sur $I$ et $f' = g$.
 
 :::
 
-::: {.corollary title="(Dérivation terme à terme)"}
+::: {.example}
+
+Considérons la suite de fonctions $f_n(x) = \sqrt{x^2 + \frac{1}{n}}$ sur $\mathbb{R}$.
+Chaque $f_n$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$ et $f_n'(x) = \frac{x}{\sqrt{x^2 + \frac{1}{n}}}$.
+Sur un segment $[a, b]$ contenant $0$, $(f_n')$ converge simplement vers la fonction signe (discontinue en $0$), donc la convergence n'est pas uniforme sur $[a, b]$.
+En revanche, sur tout segment $[a, b] \subset ]0, +\infty[$, on a pour $x \in [a, b]$ :
+$$0 \leq 1 - f_n'(x) = \frac{\sqrt{x^2 + 1/n} - x}{\sqrt{x^2 + 1/n}} = \frac{1/n}{\sqrt{x^2 + 1/n}(\sqrt{x^2 + 1/n} + x)} \leq \frac{1}{2na^2} \xrightarrow[n \to +\infty]{} 0$$
+Donc $(f_n')$ converge uniformément vers $1$ sur tout segment de $]0, +\infty[$. Comme $f_n(x) \to x$ sur $]0, +\infty[$, on retrouve que $f(x) = x$ est de classe $\mathcal{C}^1$ sur $]0, +\infty[$ et $f'(x) = 1$.
+
+:::
+
+::: {.corollary title="(Dérivation terme à terme — Classe $\mathcal{C}^1$)"}
 
 Soit $\sum u_n$ une série de fonctions de classe $\mathcal{C}^1$ sur $I$ telle que :
 
@@ -312,9 +471,91 @@ $$S'(x) = \sum_{n=0}^{+\infty} u_n'(x)$$
 
 :::
 
-::: {.remarque title="(Extension aux classes $\mathcal{C}^k$)"}
+::: {.example}
 
-Le théorème de dérivation s'étend aux fonctions de classe $\mathcal{C}^k$ : si les suites $(f_n^{(p)})$ convergent simplement pour $p = 0, \ldots, k-1$ et $(f_n^{(k)})$ converge uniformément sur tout segment, alors la limite est de classe $\mathcal{C}^k$ et $f^{(k)} = \lim f_n^{(k)}$.
+Soit $S(x) = \sum_{n=1}^{+\infty} \frac{\sin(nx)}{n^3}$ sur $\mathbb{R}$.
+Chaque $u_n(x) = \frac{\sin(nx)}{n^3}$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$, et $u_n'(x) = \frac{\cos(nx)}{n^2}$.
+- La série $\sum u_n(0) = \sum 0$ converge.
+- Pour tout $x \in \mathbb{R}$, $|u_n'(x)| \leq \frac{1}{n^2}$, et $\sum \frac{1}{n^2}$ converge. Donc $\sum u_n'$ converge normalement (et donc uniformément) sur $\mathbb{R}$.
+
+D'après le théorème de dérivation terme à terme, $S$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}$ et :
+$$\forall x \in \mathbb{R}, \quad S'(x) = \sum_{n=1}^{+\infty} \frac{\cos(nx)}{n^2}$$
+
+:::
+
+::: {.theorem title="(Extension aux classes $\mathcal{C}^p$ pour une suite)"}
+
+Soit $p \in \mathbb{N}^*$ et $(f_n)_{n \geq 0}$ une suite de fonctions de classe $\mathcal{C}^p$ sur $I$ telles que :
+
+1. Pour tout $k \in \{0, \ldots, p-1\}$, la suite $(f_n^{(k)})$ converge simplement sur $I$ vers une fonction $g_k$.
+2. La suite $(f_n^{(p)})$ converge uniformément sur tout segment contenu dans $I$ vers une fonction $g_p$.
+
+Alors $f = g_0$ est de classe $\mathcal{C}^p$ sur $I$ et, pour tout $k \in \{0, \ldots, p\}$, $f^{(k)} = g_k$.
+
+*(Remarque : en pratique, si $(f_n^{(p)})$ converge uniformément sur tout segment de $I$, il suffit que $(f_n^{(k)}(x_0))$ converge en un point $x_0 \in I$ pour chaque $k \in \{0, \ldots, p-1\}$.)*
+
+:::
+
+::: {.example}
+
+Considérons la suite de fonctions $f_n(x) = \left(1 + \frac{x}{n}\right)^n$ sur $\mathbb{R}$ (pour $n$ assez grand sur un segment fixé).
+Pour tout $p \in \mathbb{N}$, on montre par récurrence que :
+$$f_n^{(p)}(x) = \frac{n(n-1)\cdots(n-p+1)}{n^p} \left(1 + \frac{x}{n}\right)^{n-p}$$
+Pour tout $x \in \mathbb{R}$ et tout $k \in \mathbb{N}$, $f_n^{(k)}(x) \xrightarrow[n \to +\infty]{} e^x$.
+De plus, sur tout segment $[-A, A]$, pour $n > A$ et $n > p$, la convergence de $f_n^{(p)}$ vers $e^x$ est uniforme.
+Ainsi, par le théorème de classe $\mathcal{C}^p$ (valable pour tout $p \in \mathbb{N}$), la limite $f(x) = e^x$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$ et $f^{(p)}(x) = e^x$.
+
+:::
+
+::: {.corollary title="(Extension aux classes $\mathcal{C}^p$ pour une série)"}
+
+Soit $p \in \mathbb{N}^*$ et $\sum u_n$ une série de fonctions de classe $\mathcal{C}^p$ sur $I$ telle que :
+
+1. Pour tout $k \in \{0, \ldots, p-1\}$, la série $\sum u_n^{(k)}$ converge simplement sur $I$ (ou converge en au moins un point $x_0 \in I$).
+2. La série $\sum u_n^{(p)}$ converge uniformément sur tout segment contenu dans $I$.
+
+Alors la somme $S = \sum_{n=0}^{+\infty} u_n$ est de classe $\mathcal{C}^p$ sur $I$, et pour tout $k \in \{0, \ldots, p\}$ :
+$$\forall x \in I, \quad S^{(k)}(x) = \sum_{n=0}^{+\infty} u_n^{(k)}(x)$$
+
+:::
+
+::: {.example}
+
+Reprenons la fonction zêta de Riemann $\zeta(x) = \sum_{n=1}^{+\infty} \frac{1}{n^x}$ définie sur $I = ]1, +\infty[$.
+Chaque terme $u_n(x) = e^{-x \ln n}$ est de classe $\mathcal{C}^\infty$ sur $I$, et pour tout $p \in \mathbb{N}$ :
+$$u_n^{(p)}(x) = \frac{(-\ln n)^p}{n^x}$$
+Soit $[a, b]$ un segment inclus dans $]1, +\infty[$ (donc $a > 1$). Pour tout $x \in [a, b]$ :
+$$|u_n^{(p)}(x)| \leq \frac{(\ln n)^p}{n^a}$$
+Par croissances comparées, $\frac{(\ln n)^p}{n^a} = o\left(\frac{1}{n^{(a+1)/2}}\right)$ avec $\frac{a+1}{2} > 1$. La série numérique $\sum \frac{(\ln n)^p}{n^a}$ converge donc.
+Ainsi, pour tout $p \in \mathbb{N}$, la série $\sum u_n^{(p)}$ converge normalement (donc uniformément) sur tout segment de $]1, +\infty[$.
+D'après le théorème de classe $\mathcal{C}^p$, $\zeta$ est de classe $\mathcal{C}^\infty$ sur $]1, +\infty[$ et :
+$$\forall p \in \mathbb{N}, \quad \forall x > 1, \quad \zeta^{(p)}(x) = (-1)^p \sum_{n=1}^{+\infty} \frac{(\ln n)^p}{n^x}$$
+
+:::
+
+::: {.example title="(Dérivation de $t \mapsto \exp(ta)$ et relation fonctionnelle)"}
+
+Soit $a \in \mathcal{A}$ un élément d'une algèbre normée unitaire de dimension finie, et soit $e_a : \mathbb{R} \to \mathcal{A}$ définie par :
+$$e_a(t) = \exp(ta) = \sum_{n=0}^{+\infty} \frac{t^n}{n!} a^n$$
+
+1. **Classe $\mathcal{C}^\infty$ et dérivation terme à terme.**
+   - Chaque fonction $u_n(t) = \frac{t^n}{n!} a^n$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$, avec $u_0'(t) = 0$ et, pour $n \geq 1$, $u_n'(t) = \frac{t^{n-1}}{(n-1)!} a^n$.
+   - Soit $[-T, T]$ un segment de $\mathbb{R}$ ($T > 0$). Pour tout $t \in [-T, T]$ et tout $n \geq 1$ :
+     $$\|u_n'(t)\| \leq \frac{T^{n-1}}{(n-1)!} \|a\|^n = \|a\| \cdot \frac{(T\|a\|)^{n-1}}{(n-1)!}$$
+     La série numérique $\sum_{n \geq 1} \|a\| \frac{(T\|a\|)^{n-1}}{(n-1)!}$ converge, donc $\sum u_n'$ converge normalement (et uniformément) sur tout segment de $\mathbb{R}$.
+   - Par récurrence sur $p \in \mathbb{N}$ (théorème de dérivation terme à terme / extension à la classe $\mathcal{C}^p$), la série $\sum u_n^{(p)}$ converge uniformément sur tout segment de $\mathbb{R}$, donc $e_a$ est de classe $\mathcal{C}^\infty$ sur $\mathbb{R}$ et :
+     $$\forall t \in \mathbb{R}, \quad e_a'(t) = \sum_{n=1}^{+\infty} \frac{t^{n-1}}{(n-1)!} a^n = a \sum_{k=0}^{+\infty} \frac{t^k}{k!} a^k = a \exp(ta) = \exp(ta) a$$
+     (la commutation avec $a$ résultant de la convergence normale de la série définissant $\exp(ta)$).
+
+2. **Relation $e_a(t + s) = e_a(t) e_a(s) = e_a(s) e_a(t)$ pour $(s, t) \in \mathbb{R}^2$.**
+   - Fixons $s \in \mathbb{R}$ et considérons l'application :
+     $$h : t \mapsto e_a(t + s)\, e_a(-t)$$
+   - Comme $e_a$ est dérivable et le produit bilinéaire est continu en dimension finie, $h$ est dérivable sur $\mathbb{R}$ et, puisque $e_a(t)$ et $a$ commutent :
+     $$h'(t) = e_a'(t + s)\, e_a(-t) - e_a(t + s)\, e_a'(-t) = a e_a(t + s) e_a(-t) - e_a(t + s) e_a(-t) a = 0$$
+     (car $e_a(-t)$ commute avec $a$, donc $e_a(t+s) e_a(-t)$ commute aussi avec $a$).
+   - Ainsi $h$ est constante sur $\mathbb{R}$ : pour tout $t \in \mathbb{R}$, $h(t) = h(0) = e_a(s) e_a(0) = e_a(s)$.
+   - En multipliant à droite par $e_a(t)$ (et en utilisant que $e_a(-t) e_a(t) = e_a(0) = e$, d'après la même identité appliquée à $s = -t$), on obtient :
+     $$\forall (s, t) \in \mathbb{R}^2, \quad e_a(t + s) = e_a(s) e_a(t) = e_a(t) e_a(s)$$
 
 :::
 
@@ -325,6 +566,16 @@ Le théorème de dérivation s'étend aux fonctions de classe $\mathcal{C}^k$ : 
 ::: {.theorem title="(Théorème de Weierstrass, admis)"}
 
 Soit $f : [a,b] \to \mathbb{K}$ une fonction continue. Alors il existe une suite de polynômes $(P_n)_{n \geq 0}$ qui converge uniformément vers $f$ sur $[a,b]$.
+
+:::
+
+::: {.example}
+
+Soit $f \in \mathcal{C}([0, 1], \mathbb{R})$ telle que $\int_0^1 x^n f(x)\, dx = 0$ pour tout $n \in \mathbb{N}$. Montrons que $f = 0$.
+Par linéarité de l'intégrale, pour tout polynôme $P \in \mathbb{R}[X]$, $\int_0^1 P(x) f(x)\, dx = 0$.
+D'après le théorème de Weierstrass, il existe une suite de polynômes $(P_n)$ qui converge uniformément vers $f$ sur $[0, 1]$. Comme $f$ est bornée sur $[0, 1]$, la suite $(P_n f)$ converge uniformément vers $f^2$ sur $[0, 1]$. Par interversion limite-intégrale :
+$$\int_0^1 f(x)^2\, dx = \lim_{n \to +\infty} \int_0^1 P_n(x) f(x)\, dx = 0$$
+Comme $f^2$ est continue et positive sur $[0, 1]$, on en déduit que $f = 0$ sur $[0, 1]$.
 
 :::
 
