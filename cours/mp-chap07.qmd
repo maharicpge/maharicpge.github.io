@@ -81,11 +81,11 @@ Soit $\sum_{n \geq 0} a_n z^n$ une série entière. Il existe un unique $R \in \
 1. Si $|z| < R$, la série $\sum a_n z^n$ est absolument convergente.
 2. Si $|z| > R$, la série $\sum a_n z^n$ diverge.
 
-Le disque $D(0, R)$ est appelé **disque de convergence** (ou **intervalle de convergence** dans le cas réel).
+Le disque $D(0, R)$ est appelé **disque de convergence** (ou **intervalle de convergence** $]-R,R[$ dans le cas réel).
 
 :::
 
-::: {.remarque}
+::: {.remark}
 
 - Si $R = 0$ : la série ne converge qu'en $z = 0$.
 - Si $0 < R < +\infty$ : la série converge absolument dans $D(0,R)$ et diverge pour $|z| > R$. Le comportement sur le cercle $|z| = R$ doit être étudié séparément.
@@ -111,6 +111,7 @@ Soient $\sum a_n z^n$ et $\sum b_n z^n$ deux séries entières de rayons de conv
 Si $|a_n| \leq |b_n|$ pour tout $n$ assez grand, alors $R_a \geq R_b$.
 
 En particulier :
+
 - Si $a_n = O(b_n)$, alors $R_a \geq R_b$.
 - Si $|a_n| \sim |b_n|$, alors $R_a = R_b$.
 
@@ -215,9 +216,23 @@ est continue sur le disque ouvert $D(0, R)$.
 
 :::
 
-::: {.remarque}
+::: {.remark}
 
 L'étude des propriétés de la somme au bord du disque ouvert de convergence n'est pas un objectif du programme.
+
+:::
+
+::: {.example title="(Continuité de la fonction exponentielle complexe)"}
+
+Considérons la série entière $\sum_{n=0}^{+\infty} \frac{z^n}{n!}$.
+
+Pour tout $z \in \mathbb{C}^*$, le critère de d'Alembert donne :
+$$\left|\frac{z^{n+1}/(n+1)!}{z^n/n!}\right| = \frac{|z|}{n+1} \xrightarrow[n\to+\infty]{} 0 < 1.$$
+Le rayon de convergence de cette série entière est donc $R = +\infty$.
+
+D'après le théorème de continuité de la somme, la fonction exponentielle complexe :
+$$\exp : z \mapsto \sum_{n=0}^{+\infty} \frac{z^n}{n!}$$
+est **continue sur $\mathbb{C}$**.
 
 :::
 
@@ -228,9 +243,29 @@ L'étude des propriétés de la somme au bord du disque ouvert de convergence n'
 Soit $\sum a_n z^n$ une série entière de rayon de convergence $R > 0$. La fonction somme :
 $$f(t) = \sum_{n=0}^{+\infty} a_n t^n$$
 est de classe $\mathcal{C}^\infty$ sur l'intervalle ouvert $]-R, R[$ et ses dérivées s'obtiennent par dérivation terme à terme :
-$$\frac{f^{(k)}(t)}{k!} = \sum_{n=k}^{+\infty} \binom{n}{k} a_n t^{n-k}, \quad t \in ]-R, R[$
+$$\frac{f^{(k)}(t)}{k!} = \sum_{n=k}^{+\infty} \binom{n}{k} a_n t^{n-k}, \quad t \in ]-R, R[$$
 
 :::
+
+::: {.example title="(Calcul de $\sum_{n=1}^{+\infty} n t^n$ et $\sum_{n=2}^{+\infty} n(n-1) t^n$)"}
+
+On sait que la série géométrique $\sum_{n=0}^{+\infty} t^n$ a pour rayon de convergence $R = 1$ et pour somme :
+$$f(t) = \sum_{n=0}^{+\infty} t^n = \frac{1}{1-t}, \quad \forall t \in ]-1, 1[.$$
+
+D'après le théorème de dérivation terme à terme, $f$ est de classe $\mathcal{C}^\infty$ sur $]-1, 1[$ et l'on peut dériver la somme terme à terme :
+
+* **Pour $k = 1$ :** pour tout $t \in ]-1, 1[$,
+  $$f'(t) = \frac{1}{(1-t)^2} = \sum_{n=1}^{+\infty} n t^{n-1}.$$
+  En multipliant par $t$, on obtient :
+  $$\sum_{n=1}^{+\infty} n t^n = \frac{t}{(1-t)^2}, \quad \forall t \in ]-1, 1[.$$
+
+* **Pour $k = 2$ :** pour tout $t \in ]-1, 1[$,
+  $$f''(t) = \frac{2}{(1-t)^3} = \sum_{n=2}^{+\infty} n(n-1) t^{n-2}.$$
+  En multipliant par $t^2$, on obtient :
+  $$\sum_{n=2}^{+\infty} n(n-1) t^n = \frac{2t^2}{(1-t)^3}, \quad \forall t \in ]-1, 1[.$$
+
+:::
+
 
 ## Primitivation terme à terme
 
@@ -238,6 +273,19 @@ $$\frac{f^{(k)}(t)}{k!} = \sum_{n=k}^{+\infty} \binom{n}{k} a_n t^{n-k}, \quad t
 
 Si $\sum a_n z^n$ est une série entière de rayon de convergence $R > 0$, une primitive sur l'intervalle $]-R, R[$ de la fonction $f : t \mapsto \sum_{n=0}^{+\infty} a_n t^n$ s'obtient en intégrant terme à terme :
 $$F(t) = C + \sum_{n=0}^{+\infty} \frac{a_n}{n+1} t^{n+1}$$
+
+:::
+
+::: {.example title="(Développement en série entière de $\arctan$)"}
+
+Pour tout $t \in ]-1, 1[$, on a $|-t^2| = t^2 < 1$, donc la fonction dérivée de $\arctan$ s'écrit comme somme d'une série géométrique de rayon de convergence $R = 1$ :
+$$\arctan'(t) = \frac{1}{1+t^2} = \sum_{n=0}^{+\infty} (-1)^n t^{2n}.$$
+
+D'après la proposition de primitivation terme à terme, il existe une constante $C \in \mathbb{R}$ telle que, pour tout $t \in ]-1, 1[$ :
+$$\arctan(t) = C + \sum_{n=0}^{+\infty} (-1)^n \frac{t^{2n+1}}{2n+1}.$$
+
+En évaluant cette égalité en $t = 0$, on obtient $\arctan(0) = C$, d'où $C = 0$. Ainsi :
+$$\arctan(t) = \sum_{n=0}^{+\infty} \frac{(-1)^n}{2n+1} t^{2n+1}, \quad \forall t \in ]-1, 1[.$$
 
 :::
 
@@ -272,9 +320,17 @@ Le développement en série entière d'une fonction, s'il existe, est unique.
 ::: {.definition title="(Série de Taylor)"}
 
 Si $f$ est de classe $\mathcal{C}^\infty$ sur un intervalle $]-r, r[$ avec $r > 0$, la **série de Taylor** de $f$ en $0$ est :
-$$\sum_{n=0}^{+\infty} \frac{f^{(n)}(0)}{n!} x^n$$
+$$\sum \frac{f^{(n)}(0)}{n!} x^n$$
 
 :::
+
+::: {.theorem title="(Développabilité en série entière / Fonction analytique en $0$)"}
+
+Soit $f$ une fonction de classe $\mathcal{C}^\infty$ sur un intervalle $]-r, r[$ avec $r > 0$. Si la série de Taylor de $f$ en $0$ converge vers $f(x)$ sur $]-r, r[$ (par exemple, si le reste de Lagrange $R_n(x) \to 0$ quand $n \to +\infty$, ou si $f$ est analytique en $0$), alors pour tout $x \in ]-r, r[$ :
+$$f(x) = \sum_{n=0}^{+\infty} \frac{f^{(n)}(0)}{n!} x^n$$
+
+:::
+
 
 ## Développements usuels
 
@@ -308,7 +364,7 @@ $$\frac{1}{1-z} = \sum_{n=0}^{+\infty} z^n, \quad |z| < 1$$
 
 ## Développement à l'aide d'une équation différentielle
 
-::: {.remarque}
+::: {.remark}
 
 Les élèves doivent être capables de déterminer un développement en série entière à l'aide d'une équation différentielle et notamment l'usage de l'unicité de la solution d'un problème de Cauchy.
 
@@ -327,6 +383,51 @@ $$(n+1) a_{n+1} = a_n \implies a_{n+1} = \frac{a_n}{n+1}$$
 Avec $a_0 = y(0) = 1$, on obtient $a_n = \frac{1}{n!}$.
 
 Donc $y(x) = \sum_{n=0}^{+\infty} \frac{x^n}{n!} = e^x$.
+
+:::
+
+::: {.example title="(Développement en série entière de $\arcsin$)"}
+
+Considérons le problème de Cauchy $(E)$ sur l'intervalle $I = ]-1, 1[$ :
+$$(1 - x^2) y''(x) - x y'(x) = 0, \qquad y(0) = 0, \quad y'(0) = 1.$$
+
+**1. Analyse (recherche d'une solution développable en série entière)**
+
+Supposons qu'il existe une série entière $\sum a_n x^n$ de rayon de convergence $R > 0$ dont la somme $y(x) = \sum_{n=0}^{+\infty} a_n x^n$ soit solution de $(E)$ sur $]-R, R[ \cap ]-1, 1[$. Par dérivation terme à terme :
+$$y'(x) = \sum_{n=1}^{+\infty} n a_n x^{n-1} \implies x y'(x) = \sum_{n=0}^{+\infty} n a_n x^n,$$
+$$y''(x) = \sum_{n=2}^{+\infty} n(n-1) a_n x^{n-2} = \sum_{n=0}^{+\infty} (n+2)(n+1) a_{n+2} x^n,$$
+$$x^2 y''(x) = \sum_{n=0}^{+\infty} n(n-1) a_n x^n.$$
+
+En reportant dans l'équation différentielle, on obtient :
+$$\sum_{n=0}^{+\infty} \Big( (n+2)(n+1) a_{n+2} - \big(n(n-1) + n\big) a_n \Big) x^n = 0.$$
+
+Par unicité du développement en série entière (tous les coefficients de la série nulle sont nuls), on en déduit la relation de récurrence :
+$$\forall n \in \mathbb{N}, \quad a_{n+2} = \frac{n^2}{(n+1)(n+2)} a_n.$$
+
+Les conditions initiales donnent $a_0 = y(0) = 0$ et $a_1 = y'(0) = 1$.
+
+* **Termes d'indice pair :** comme $a_0 = 0$, une récurrence immédiate donne $a_{2p} = 0$ pour tout $p \in \mathbb{N}$.
+* **Termes d'indice impair :** pour tout $p \in \mathbb{N}^*$, on obtient par produit télescopique :
+  $$a_{2p+1} = \frac{1^2 \cdot 3^2 \cdots (2p-1)^2}{(2p+1)!} a_1 = \frac{\big((2p)!\big)^2}{4^p (p!)^2 (2p+1)!} = \frac{1}{4^p (2p+1)} \binom{2p}{p}.$$
+
+*(Cette formule reste vraie pour $p = 0$ car $a_1 = 1$.)*
+
+**2. Synthèse et rayon de convergence**
+
+Considérons la série entière $\sum_{p=0}^{+\infty} a_{2p+1} x^{2p+1}$. Pour tout $x \in \mathbb{R}^*$, notons $u_p(x) = a_{2p+1} x^{2p+1}$. Le critère de d'Alembert donne :
+$$\left| \frac{u_{p+1}(x)}{u_p(x)} \right| = \frac{(2p+1)^2}{(2p+2)(2p+3)} |x|^2 \xrightarrow[p \to +\infty]{} |x|^2.$$
+
+La série converge donc absolument pour $|x| < 1$ et diverge pour $|x| > 1$ : son rayon de convergence est $R = 1$. Par construction, sa somme $y(x) = \sum_{p=0}^{+\infty} a_{2p+1} x^{2p+1}$ est de classe $\mathcal{C}^\infty$ sur $]-1, 1[$ et vérifie le problème de Cauchy $(E)$.
+
+**3. Conclusion par unicité (Cauchy-Lipschitz)**
+
+Sur $I = ]-1, 1[$, la fonction $x \mapsto 1 - x^2$ ne s'annule pas, donc l'équation $(E)$ se met sous la forme normalisée $y'' - \frac{x}{1-x^2} y' = 0$ à coefficients continus sur $I$. D'après le théorème de Cauchy-Lipschitz linéaire, le problème $(E)$ admet une **unique** solution sur $]-1, 1[$.
+
+Or, la fonction $\arcsin$ est de classe $\mathcal{C}^2$ sur $]-1, 1[$, vérifie $\arcsin(0) = 0$, $\arcsin'(0) = 1$, et pour tout $x \in ]-1, 1[$ :
+$$\arcsin'(x) = \frac{1}{\sqrt{1-x^2}}, \qquad \arcsin''(x) = \frac{x}{(1-x^2)^{3/2}} = \frac{x}{1-x^2} \arcsin'(x).$$
+
+Par unicité, on en conclut que pour tout $x \in ]-1, 1[$ :
+$$\arcsin(x) = \sum_{p=0}^{+\infty} \frac{1}{4^p (2p+1)} \binom{2p}{p} x^{2p+1}.$$
 
 :::
 
@@ -355,7 +456,7 @@ Calculer la somme des séries entières suivantes sur leur intervalle de converg
 
 ::: {.exercise}
 
-Montrer que la série entière $\sum_{n=0}^{+\infty} \frac{x^n}{n!}$ a un rayon de convergence infini et que sa somme est $e^x$.
+Montrer que la série entière $\sum_{n=0}^{+\infty} \frac{(-1)^n x^{2n}}{(2n)!}$ a un rayon de convergence infini et déterminer sa somme.
 
 :::
 
