@@ -236,6 +236,19 @@ est **continue sur $\mathbb{C}$**.
 
 :::
 
+::: {.theorem title="(Théorème d'Abel radial)"}
+
+Si la série entière $\sum_{n \geqslant 0} a_n z^n$ a pour rayon de convergence $R \in [0, +\infty[$ et si la série numérique $\sum_{n \geqslant 0} a_n R^n$ converge, alors la fonction $x \mapsto \sum_{n=0}^{+\infty} a_n x^n$, définie sur $]-R, R[$, admet $\sum_{n=0}^{+\infty} a_n R^n$ pour limite à gauche en $R$ :
+$$\lim_{x \to R^-} \sum_{n=0}^{+\infty} a_n x^n = \sum_{n=0}^{+\infty} a_n R^n.$$
+
+:::
+
+::: {.remark}
+
+La démonstration est hors programme.
+
+:::
+
 ## Dérivation terme à terme
 
 ::: {.theorem title="(Dérivation terme à terme)"}
@@ -478,6 +491,22 @@ Soit $f(x) = \sum_{n=0}^{+\infty} a_n x^n$ une série entière de rayon $R > 0$.
 $$\int_0^x f(t)\, dt = \sum_{n=0}^{+\infty} \frac{a_n}{n+1} x^{n+1}$$
 
 :::
+
+::: {.exercise title="(Étude au bord et théorème d'Abel radial)"}
+
+On considère la série entière réelle :
+$$\sum_{n \geqslant 1} \frac{(-1)^{n-1}}{n} x^n.$$
+
+1. Déterminer le rayon de convergence $R$ de cette série entière, puis préciser l'intervalle ouvert de convergence.
+2. Étudier la convergence de la série numérique aux deux extrémités $x = -1$ et $x = 1$.
+3. Pour tout $x \in ]-1, 1[$, exprimer la somme $S(x) = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} x^n$ à l'aide d'une fonction usuelle.
+4. En déduire la valeur de la série alternée harmonique $\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n}$, puis retrouver la limite à gauche de $S$ en $1$ par le théorème d'Abel radial.
+5. Que peut-on dire de la continuité à gauche de $S$ en $1$ ? Et en $-1$ ?
+
+:::
+
+
+
 
 ## Document en PDF {-}
 📝 [**Chapitre 07 : Séries entières**](PDF/mp-chap07.pdf)
