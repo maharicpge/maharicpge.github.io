@@ -335,7 +335,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Date de publication</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">18 septembre 2026</p>
+      <p class="date">22 décembre 2026</p>
     </div>
   </div>
   
@@ -390,9 +390,10 @@ window.Quarto = {
 <li>Si <span class="math inline">|z| &lt; R</span>, la série <span class="math inline">\sum a_n z^n</span> est absolument convergente.</li>
 <li>Si <span class="math inline">|z| &gt; R</span>, la série <span class="math inline">\sum a_n z^n</span> diverge.</li>
 </ol>
-<p>Le disque <span class="math inline">D(0, R)</span> est appelé <strong>disque de convergence</strong> (ou <strong>intervalle de convergence</strong> dans le cas réel).</p>
+<p>Le disque <span class="math inline">D(0, R)</span> est appelé <strong>disque de convergence</strong> (ou <strong>intervalle de convergence</strong> <span class="math inline">]-R,R[</span> dans le cas réel).</p>
 </div>
-<div class="remarque">
+<div class="proof remark">
+<p><span class="proof-title"><em>Remarque</em>. </span></p>
 <ul>
 <li>Si <span class="math inline">R = 0</span> : la série ne converge qu’en <span class="math inline">z = 0</span>.</li>
 <li>Si <span class="math inline">0 &lt; R &lt; +\infty</span> : la série converge absolument dans <span class="math inline">D(0,R)</span> et diverge pour <span class="math inline">|z| &gt; R</span>. Le comportement sur le cercle <span class="math inline">|z| = R</span> doit être étudié séparément.</li>
@@ -415,7 +416,11 @@ window.Quarto = {
 <p><strong>Proposition 2.1 — (Comparaison des rayons)</strong></p>
 <p>Soient <span class="math inline">\sum a_n z^n</span> et <span class="math inline">\sum b_n z^n</span> deux séries entières de rayons de convergence <span class="math inline">R_a</span> et <span class="math inline">R_b</span> respectivement.</p>
 <p>Si <span class="math inline">|a_n| \leq |b_n|</span> pour tout <span class="math inline">n</span> assez grand, alors <span class="math inline">R_a \geq R_b</span>.</p>
-<p>En particulier : - Si <span class="math inline">a_n = O(b_n)</span>, alors <span class="math inline">R_a \geq R_b</span>. - Si <span class="math inline">|a_n| \sim |b_n|</span>, alors <span class="math inline">R_a = R_b</span>.</p>
+<p>En particulier :</p>
+<ul>
+<li>Si <span class="math inline">a_n = O(b_n)</span>, alors <span class="math inline">R_a \geq R_b</span>.</li>
+<li>Si <span class="math inline">|a_n| \sim |b_n|</span>, alors <span class="math inline">R_a = R_b</span>.</li>
+</ul>
 </div>
 <div class="custom-numbered-block custom-proposition">
 <p><strong>Proposition 2.2 — (Règle de d’Alembert)</strong></p>
@@ -482,15 +487,37 @@ window.Quarto = {
 <p><strong>Théorème 4.1 — (Continuité de la somme)</strong></p>
 <p>Soit <span class="math inline">\sum a_n z^n</span> une série entière de rayon de convergence <span class="math inline">R &gt; 0</span>. La fonction somme : <span class="math display">f(z) = \sum_{n=0}^{+\infty} a_n z^n</span> est continue sur le disque ouvert <span class="math inline">D(0, R)</span>.</p>
 </div>
-<div class="remarque">
-<p>L’étude des propriétés de la somme au bord du disque ouvert de convergence n’est pas un objectif du programme.</p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remarque</em>. </span>L’étude des propriétés de la somme au bord du disque ouvert de convergence n’est pas un objectif du programme.</p>
+</div>
+<div class="custom-numbered-block custom-example">
+<p><strong>Exemple 4.1 — (Continuité de la fonction exponentielle complexe)</strong></p>
+<p>Considérons la série entière <span class="math inline">\sum_{n=0}^{+\infty} \frac{z^n}{n!}</span>.</p>
+<p>Pour tout <span class="math inline">z \in \mathbb{C}^*</span>, le critère de d’Alembert donne : <span class="math display">\left|\frac{z^{n+1}/(n+1)!}{z^n/n!}\right| = \frac{|z|}{n+1} \xrightarrow[n\to+\infty]{} 0 &lt; 1.</span> Le rayon de convergence de cette série entière est donc <span class="math inline">R = +\infty</span>.</p>
+<p>D’après le théorème de continuité de la somme, la fonction exponentielle complexe : <span class="math display">\exp : z \mapsto \sum_{n=0}^{+\infty} \frac{z^n}{n!}</span> est <strong>continue sur <span class="math inline">\mathbb{C}</span></strong>.</p>
+</div>
+<div class="custom-numbered-block custom-theorem">
+<p><strong>Théorème 4.2 — (Théorème d’Abel radial)</strong></p>
+<p>Si la série entière <span class="math inline">\sum_{n \geqslant 0} a_n z^n</span> a pour rayon de convergence <span class="math inline">R \in [0, +\infty[</span> et si la série numérique <span class="math inline">\sum_{n \geqslant 0} a_n R^n</span> converge, alors la fonction <span class="math inline">x \mapsto \sum_{n=0}^{+\infty} a_n x^n</span>, définie sur <span class="math inline">]-R, R[</span>, admet <span class="math inline">\sum_{n=0}^{+\infty} a_n R^n</span> pour limite à gauche en <span class="math inline">R</span> : <span class="math display">\lim_{x \to R^-} \sum_{n=0}^{+\infty} a_n x^n = \sum_{n=0}^{+\infty} a_n R^n.</span></p>
+</div>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remarque</em>. </span>La démonstration est hors programme.</p>
 </div>
 </section>
 <section id="dérivation-terme-à-terme" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="dérivation-terme-à-terme"><span class="header-section-number">4.3</span> Dérivation terme à terme</h2>
 <div class="custom-numbered-block custom-theorem">
-<p><strong>Théorème 4.2 — (Dérivation terme à terme)</strong></p>
-<p>Soit <span class="math inline">\sum a_n z^n</span> une série entière de rayon de convergence <span class="math inline">R &gt; 0</span>. La fonction somme : <span class="math display">f(t) = \sum_{n=0}^{+\infty} a_n t^n</span> est de classe <span class="math inline">\mathcal{C}^\infty</span> sur l’intervalle ouvert <span class="math inline">]-R, R[</span> et ses dérivées s’obtiennent par dérivation terme à terme : $<span class="math inline">\frac{f^{(k)}(t)}{k!} = \sum_{n=k}^{+\infty} \binom{n}{k} a_n t^{n-k}, \quad t \in ]-R, R[</span></p>
+<p><strong>Théorème 4.3 — (Dérivation terme à terme)</strong></p>
+<p>Soit <span class="math inline">\sum a_n z^n</span> une série entière de rayon de convergence <span class="math inline">R &gt; 0</span>. La fonction somme : <span class="math display">f(t) = \sum_{n=0}^{+\infty} a_n t^n</span> est de classe <span class="math inline">\mathcal{C}^\infty</span> sur l’intervalle ouvert <span class="math inline">]-R, R[</span> et ses dérivées s’obtiennent par dérivation terme à terme : <span class="math display">\frac{f^{(k)}(t)}{k!} = \sum_{n=k}^{+\infty} \binom{n}{k} a_n t^{n-k}, \quad t \in ]-R, R[</span></p>
+</div>
+<div class="custom-numbered-block custom-example">
+<p><strong>Exemple 4.2 — (Calcul de <span class="math inline">\boldsymbol{\sum_{n=1}^{+\infty} n t^n}</span> et <span class="math inline">\boldsymbol{\sum_{n=2}^{+\infty} n(n-1) t^n}</span>)</strong></p>
+<p>On sait que la série géométrique <span class="math inline">\sum_{n=0}^{+\infty} t^n</span> a pour rayon de convergence <span class="math inline">R = 1</span> et pour somme : <span class="math display">f(t) = \sum_{n=0}^{+\infty} t^n = \frac{1}{1-t}, \quad \forall t \in ]-1, 1[.</span></p>
+<p>D’après le théorème de dérivation terme à terme, <span class="math inline">f</span> est de classe <span class="math inline">\mathcal{C}^\infty</span> sur <span class="math inline">]-1, 1[</span> et l’on peut dériver la somme terme à terme :</p>
+<ul>
+<li><p><strong>Pour <span class="math inline">k = 1</span> :</strong> pour tout <span class="math inline">t \in ]-1, 1[</span>, <span class="math display">f'(t) = \frac{1}{(1-t)^2} = \sum_{n=1}^{+\infty} n t^{n-1}.</span> En multipliant par <span class="math inline">t</span>, on obtient : <span class="math display">\sum_{n=1}^{+\infty} n t^n = \frac{t}{(1-t)^2}, \quad \forall t \in ]-1, 1[.</span></p></li>
+<li><p><strong>Pour <span class="math inline">k = 2</span> :</strong> pour tout <span class="math inline">t \in ]-1, 1[</span>, <span class="math display">f''(t) = \frac{2}{(1-t)^3} = \sum_{n=2}^{+\infty} n(n-1) t^{n-2}.</span> En multipliant par <span class="math inline">t^2</span>, on obtient : <span class="math display">\sum_{n=2}^{+\infty} n(n-1) t^n = \frac{2t^2}{(1-t)^3}, \quad \forall t \in ]-1, 1[.</span></p></li>
+</ul>
 </div>
 </section>
 <section id="primitivation-terme-à-terme" class="level2" data-number="4.4">
@@ -498,6 +525,12 @@ window.Quarto = {
 <div class="custom-numbered-block custom-proposition">
 <p><strong>Proposition 4.2 — (Primitivation)</strong></p>
 <p>Si <span class="math inline">\sum a_n z^n</span> est une série entière de rayon de convergence <span class="math inline">R &gt; 0</span>, une primitive sur l’intervalle <span class="math inline">]-R, R[</span> de la fonction <span class="math inline">f : t \mapsto \sum_{n=0}^{+\infty} a_n t^n</span> s’obtient en intégrant terme à terme : <span class="math display">F(t) = C + \sum_{n=0}^{+\infty} \frac{a_n}{n+1} t^{n+1}</span></p>
+</div>
+<div class="custom-numbered-block custom-example">
+<p><strong>Exemple 4.3 — (Développement en série entière de <span class="math inline">\boldsymbol{\arctan}</span>)</strong></p>
+<p>Pour tout <span class="math inline">t \in ]-1, 1[</span>, on a <span class="math inline">|-t^2| = t^2 &lt; 1</span>, donc la fonction dérivée de <span class="math inline">\arctan</span> s’écrit comme somme d’une série géométrique de rayon de convergence <span class="math inline">R = 1</span> : <span class="math display">\arctan'(t) = \frac{1}{1+t^2} = \sum_{n=0}^{+\infty} (-1)^n t^{2n}.</span></p>
+<p>D’après la proposition de primitivation terme à terme, il existe une constante <span class="math inline">C \in \mathbb{R}</span> telle que, pour tout <span class="math inline">t \in ]-1, 1[</span> : <span class="math display">\arctan(t) = C + \sum_{n=0}^{+\infty} (-1)^n \frac{t^{2n+1}}{2n+1}.</span></p>
+<p>En évaluant cette égalité en <span class="math inline">t = 0</span>, on obtient <span class="math inline">\arctan(0) = C</span>, d’où <span class="math inline">C = 0</span>. Ainsi : <span class="math display">\arctan(t) = \sum_{n=0}^{+\infty} \frac{(-1)^n}{2n+1} t^{2n+1}, \quad \forall t \in ]-1, 1[.</span></p>
 </div>
 </section>
 <section id="expression-des-coefficients" class="level2" data-number="4.5">
@@ -523,7 +556,11 @@ window.Quarto = {
 </div>
 <div class="custom-numbered-block custom-definition">
 <p><strong>Définition 5.2 — (Série de Taylor)</strong></p>
-<p>Si <span class="math inline">f</span> est de classe <span class="math inline">\mathcal{C}^\infty</span> sur un intervalle <span class="math inline">]-r, r[</span> avec <span class="math inline">r &gt; 0</span>, la <strong>série de Taylor</strong> de <span class="math inline">f</span> en <span class="math inline">0</span> est : <span class="math display">\sum_{n=0}^{+\infty} \frac{f^{(n)}(0)}{n!} x^n</span></p>
+<p>Si <span class="math inline">f</span> est de classe <span class="math inline">\mathcal{C}^\infty</span> sur un intervalle <span class="math inline">]-r, r[</span> avec <span class="math inline">r &gt; 0</span>, la <strong>série de Taylor</strong> de <span class="math inline">f</span> en <span class="math inline">0</span> est : <span class="math display">\sum \frac{f^{(n)}(0)}{n!} x^n</span></p>
+</div>
+<div class="custom-numbered-block custom-theorem">
+<p><strong>Théorème 5.1 — (Développabilité en série entière / Fonction analytique en <span class="math inline">\boldsymbol{0}</span>)</strong></p>
+<p>Soit <span class="math inline">f</span> une fonction de classe <span class="math inline">\mathcal{C}^\infty</span> sur un intervalle <span class="math inline">]-r, r[</span> avec <span class="math inline">r &gt; 0</span>. Si la série de Taylor de <span class="math inline">f</span> en <span class="math inline">0</span> converge vers <span class="math inline">f(x)</span> sur <span class="math inline">]-r, r[</span> (par exemple, si le reste de Lagrange <span class="math inline">R_n(x) \to 0</span> quand <span class="math inline">n \to +\infty</span>, ou si <span class="math inline">f</span> est analytique en <span class="math inline">0</span>), alors pour tout <span class="math inline">x \in ]-r, r[</span> : <span class="math display">f(x) = \sum_{n=0}^{+\infty} \frac{f^{(n)}(0)}{n!} x^n</span></p>
 </div>
 </section>
 <section id="développements-usuels" class="level2" data-number="5.2">
@@ -549,8 +586,8 @@ window.Quarto = {
 </section>
 <section id="développement-à-laide-dune-équation-différentielle" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="développement-à-laide-dune-équation-différentielle"><span class="header-section-number">5.3</span> Développement à l’aide d’une équation différentielle</h2>
-<div class="remarque">
-<p>Les élèves doivent être capables de déterminer un développement en série entière à l’aide d’une équation différentielle et notamment l’usage de l’unicité de la solution d’un problème de Cauchy.</p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remarque</em>. </span>Les élèves doivent être capables de déterminer un développement en série entière à l’aide d’une équation différentielle et notamment l’usage de l’unicité de la solution d’un problème de Cauchy.</p>
 </div>
 <div class="custom-numbered-block custom-example">
 <p><strong>Exemple 5.2 — (Développement de la solution de <span class="math inline">\boldsymbol{y' = y}</span>, <span class="math inline">\boldsymbol{y(0) = 1}</span>)</strong></p>
@@ -559,6 +596,27 @@ window.Quarto = {
 <p>L’équation <span class="math inline">y' = y</span> donne : <span class="math display">(n+1) a_{n+1} = a_n \implies a_{n+1} = \frac{a_n}{n+1}</span></p>
 <p>Avec <span class="math inline">a_0 = y(0) = 1</span>, on obtient <span class="math inline">a_n = \frac{1}{n!}</span>.</p>
 <p>Donc <span class="math inline">y(x) = \sum_{n=0}^{+\infty} \frac{x^n}{n!} = e^x</span>.</p>
+</div>
+<div class="custom-numbered-block custom-example">
+<p><strong>Exemple 5.3 — (Développement en série entière de <span class="math inline">\boldsymbol{\arcsin}</span>)</strong></p>
+<p>Considérons le problème de Cauchy <span class="math inline">(E)</span> sur l’intervalle <span class="math inline">I = ]-1, 1[</span> : <span class="math display">(1 - x^2) y''(x) - x y'(x) = 0, \qquad y(0) = 0, \quad y'(0) = 1.</span></p>
+<p><strong>1. Analyse (recherche d’une solution développable en série entière)</strong></p>
+<p>Supposons qu’il existe une série entière <span class="math inline">\sum a_n x^n</span> de rayon de convergence <span class="math inline">R &gt; 0</span> dont la somme <span class="math inline">y(x) = \sum_{n=0}^{+\infty} a_n x^n</span> soit solution de <span class="math inline">(E)</span> sur <span class="math inline">]-R, R[ \cap ]-1, 1[</span>. Par dérivation terme à terme : <span class="math display">y'(x) = \sum_{n=1}^{+\infty} n a_n x^{n-1} \implies x y'(x) = \sum_{n=0}^{+\infty} n a_n x^n,</span> <span class="math display">y''(x) = \sum_{n=2}^{+\infty} n(n-1) a_n x^{n-2} = \sum_{n=0}^{+\infty} (n+2)(n+1) a_{n+2} x^n,</span> <span class="math display">x^2 y''(x) = \sum_{n=0}^{+\infty} n(n-1) a_n x^n.</span></p>
+<p>En reportant dans l’équation différentielle, on obtient : <span class="math display">\sum_{n=0}^{+\infty} \Big( (n+2)(n+1) a_{n+2} - \big(n(n-1) + n\big) a_n \Big) x^n = 0.</span></p>
+<p>Par unicité du développement en série entière (tous les coefficients de la série nulle sont nuls), on en déduit la relation de récurrence : <span class="math display">\forall n \in \mathbb{N}, \quad a_{n+2} = \frac{n^2}{(n+1)(n+2)} a_n.</span></p>
+<p>Les conditions initiales donnent <span class="math inline">a_0 = y(0) = 0</span> et <span class="math inline">a_1 = y'(0) = 1</span>.</p>
+<ul>
+<li><strong>Termes d’indice pair :</strong> comme <span class="math inline">a_0 = 0</span>, une récurrence immédiate donne <span class="math inline">a_{2p} = 0</span> pour tout <span class="math inline">p \in \mathbb{N}</span>.</li>
+<li><strong>Termes d’indice impair :</strong> pour tout <span class="math inline">p \in \mathbb{N}^*</span>, on obtient par produit télescopique : <span class="math display">a_{2p+1} = \frac{1^2 \cdot 3^2 \cdots (2p-1)^2}{(2p+1)!} a_1 = \frac{\big((2p)!\big)^2}{4^p (p!)^2 (2p+1)!} = \frac{1}{4^p (2p+1)} \binom{2p}{p}.</span></li>
+</ul>
+<p><em>(Cette formule reste vraie pour <span class="math inline">p = 0</span> car <span class="math inline">a_1 = 1</span>.)</em></p>
+<p><strong>2. Synthèse et rayon de convergence</strong></p>
+<p>Considérons la série entière <span class="math inline">\sum_{p=0}^{+\infty} a_{2p+1} x^{2p+1}</span>. Pour tout <span class="math inline">x \in \mathbb{R}^*</span>, notons <span class="math inline">u_p(x) = a_{2p+1} x^{2p+1}</span>. Le critère de d’Alembert donne : <span class="math display">\left| \frac{u_{p+1}(x)}{u_p(x)} \right| = \frac{(2p+1)^2}{(2p+2)(2p+3)} |x|^2 \xrightarrow[p \to +\infty]{} |x|^2.</span></p>
+<p>La série converge donc absolument pour <span class="math inline">|x| &lt; 1</span> et diverge pour <span class="math inline">|x| &gt; 1</span> : son rayon de convergence est <span class="math inline">R = 1</span>. Par construction, sa somme <span class="math inline">y(x) = \sum_{p=0}^{+\infty} a_{2p+1} x^{2p+1}</span> est de classe <span class="math inline">\mathcal{C}^\infty</span> sur <span class="math inline">]-1, 1[</span> et vérifie le problème de Cauchy <span class="math inline">(E)</span>.</p>
+<p><strong>3. Conclusion par unicité (Cauchy-Lipschitz)</strong></p>
+<p>Sur <span class="math inline">I = ]-1, 1[</span>, la fonction <span class="math inline">x \mapsto 1 - x^2</span> ne s’annule pas, donc l’équation <span class="math inline">(E)</span> se met sous la forme normalisée <span class="math inline">y'' - \frac{x}{1-x^2} y' = 0</span> à coefficients continus sur <span class="math inline">I</span>. D’après le théorème de Cauchy-Lipschitz linéaire, le problème <span class="math inline">(E)</span> admet une <strong>unique</strong> solution sur <span class="math inline">]-1, 1[</span>.</p>
+<p>Or, la fonction <span class="math inline">\arcsin</span> est de classe <span class="math inline">\mathcal{C}^2</span> sur <span class="math inline">]-1, 1[</span>, vérifie <span class="math inline">\arcsin(0) = 0</span>, <span class="math inline">\arcsin'(0) = 1</span>, et pour tout <span class="math inline">x \in ]-1, 1[</span> : <span class="math display">\arcsin'(x) = \frac{1}{\sqrt{1-x^2}}, \qquad \arcsin''(x) = \frac{x}{(1-x^2)^{3/2}} = \frac{x}{1-x^2} \arcsin'(x).</span></p>
+<p>Par unicité, on en conclut que pour tout <span class="math inline">x \in ]-1, 1[</span> : <span class="math display">\arcsin(x) = \sum_{p=0}^{+\infty} \frac{1}{4^p (2p+1)} \binom{2p}{p} x^{2p+1}.</span></p>
 </div>
 </section>
 </section>
@@ -585,7 +643,7 @@ window.Quarto = {
 </div>
 <div class="custom-numbered-block custom-exercise">
 <p><strong>Exercice 6.3</strong></p>
-<p>Montrer que la série entière <span class="math inline">\sum_{n=0}^{+\infty} \frac{x^n}{n!}</span> a un rayon de convergence infini et que sa somme est <span class="math inline">e^x</span>.</p>
+<p>Montrer que la série entière <span class="math inline">\sum_{n=0}^{+\infty} \frac{(-1)^n x^{2n}}{(2n)!}</span> a un rayon de convergence infini et déterminer sa somme.</p>
 </div>
 <div class="custom-numbered-block custom-exercise">
 <p><strong>Exercice 6.4</strong></p>
@@ -598,6 +656,17 @@ window.Quarto = {
 <div class="custom-numbered-block custom-exercise">
 <p><strong>Exercice 6.6</strong></p>
 <p>Soit <span class="math inline">f(x) = \sum_{n=0}^{+\infty} a_n x^n</span> une série entière de rayon <span class="math inline">R &gt; 0</span>. Montrer que : <span class="math display">\int_0^x f(t)\, dt = \sum_{n=0}^{+\infty} \frac{a_n}{n+1} x^{n+1}</span></p>
+</div>
+<div class="custom-numbered-block custom-exercise">
+<p><strong>Exercice 6.7 — (Étude au bord et théorème d’Abel radial)</strong></p>
+<p>On considère la série entière réelle : <span class="math display">\sum_{n \geqslant 1} \frac{(-1)^{n-1}}{n} x^n.</span></p>
+<ol type="1">
+<li>Déterminer le rayon de convergence <span class="math inline">R</span> de cette série entière, puis préciser l’intervalle ouvert de convergence.</li>
+<li>Étudier la convergence de la série numérique aux deux extrémités <span class="math inline">x = -1</span> et <span class="math inline">x = 1</span>.</li>
+<li>Pour tout <span class="math inline">x \in ]-1, 1[</span>, exprimer la somme <span class="math inline">S(x) = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n} x^n</span> à l’aide d’une fonction usuelle.</li>
+<li>En déduire la valeur de la série alternée harmonique <span class="math inline">\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n}</span>, puis retrouver la limite à gauche de <span class="math inline">S</span> en <span class="math inline">1</span> par le théorème d’Abel radial.</li>
+<li>Que peut-on dire de la continuité à gauche de <span class="math inline">S</span> en <span class="math inline">1</span> ? Et en <span class="math inline">-1</span> ?</li>
+</ol>
 </div>
 <section id="document-en-pdf" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="document-en-pdf">Document en PDF</h2>
